@@ -60,7 +60,6 @@
     <kbd>Ctrl</kbd><kbd>K</kbd><span>Command palette</span>
   </button>
 
-  <!-- MODAL PROJECT -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()" aria-label="Tutup">✕</button>
@@ -79,7 +78,7 @@
     </div>
   </div>
 
-  <!-- COMMAND PALETTE -->
+
   <div class="cmd-overlay" id="cmdOverlay" onclick="closeCmdOutside(event)">
     <div class="cmd-box">
       <div class="cmd-input-wrap">
@@ -412,7 +411,7 @@
   </main>
 
   <script>
-    /* BACK TO TOP */
+
     const backToTop = document.getElementById("backToTop");
 
     window.addEventListener("scroll", () => {
@@ -423,7 +422,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    /* PROJECT DATA + MODAL */
+
     const projectData = {
       p1: {
         emoji: "🚀",
@@ -533,7 +532,6 @@
       if (event.target.id === "modalOverlay") closeModal();
     }
 
-    /* SCROLL PROGRESS */
     const progressBar = document.getElementById("scroll-progress");
 
     window.addEventListener("scroll", () => {
@@ -543,7 +541,7 @@
       progressBar.style.width = percent + "%";
     }, { passive: true });
 
-    /* TOAST */
+
     function dismissToast() {
       document.getElementById("welcome-toast").classList.remove("show");
     }
@@ -553,7 +551,7 @@
       setTimeout(dismissToast, 5000);
     }, 1500);
 
-    /* NOW PLAYING */
+
     const tracks = [
       { track: "Lofi Coding Beats", artist: "• lo-fi hip hop" },
       { track: "Study With Me", artist: "• chill vibes" },
@@ -580,7 +578,7 @@
       }
     }
 
-    /* REACTIONS */
+
     const RXN_PREFIX = "syafiqrasyad_portfolio_2025";
     const API_BASE = "https://countapi.mileshilliard.com/api/v1";
     const PROJECTS = ["p1", "p2", "p3", "p4"];
@@ -668,7 +666,6 @@
 
     initReactions();
 
-    /* PROJECT FILTER */
     const filterChips = document.querySelectorAll(".filter-chip");
     const projectCards = document.querySelectorAll(".project-card[data-tags]");
 
@@ -686,7 +683,7 @@
       });
     });
 
-    /* NAVIGATION + SCROLLSPY */
+
     const navLinks = document.querySelectorAll(".nav-link");
     const navSections = [...navLinks]
       .map(link => document.getElementById(link.dataset.target))
@@ -715,7 +712,7 @@
 
     navSections.forEach(section => navObserver.observe(section));
 
-    /* COMMAND PALETTE */
+
     const cmdItems = [
       { section: "📍 Navigasi", icon: "👤", name: "About Me", sub: "Scroll ke hero", action: () => scrollToSection("section-hero") },
       { section: "📍 Navigasi", icon: "🛠️", name: "Skills & Tools", sub: "Scroll ke skills", action: () => scrollToSection("section-skills") },
@@ -855,7 +852,7 @@
       }
     });
 
-    /* TYPING */
+
     const roles = ["Web Designer 🎨", "Web Developer ✦", "Problem Solver 🧩", "Open to Work 🚀"];
 
     let roleIndex = 0;
@@ -887,7 +884,7 @@
 
     typeLoop();
 
-    /* SCROLL REVEAL */
+
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -901,7 +898,7 @@
       revealObserver.observe(element);
     });
 
-    /* THEME */
+
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
 
@@ -928,7 +925,7 @@
 
     document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 
-    /* FORMSPREE */
+
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljrqqya";
     const contactForm = document.getElementById("contactForm");
     const contactStatus = document.getElementById("contactStatus");
@@ -966,7 +963,7 @@
       }
     });
 
-    /* MEOW + CONFETTI */
+
     const meows = [
       "meow~ (artinya: gw siap nerima offer 😸)",
       "purrr... gw bisa HTML & CSS. lo bisa?",
