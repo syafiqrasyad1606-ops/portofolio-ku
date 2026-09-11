@@ -57,7 +57,7 @@ body::before { content: none; }
   scroll-margin-top: 80px;
 }
 
-/* BACK TO TOP */
+
 #backToTop {
   position: fixed;
   right: 30px;
@@ -85,7 +85,7 @@ body::before { content: none; }
 
 #backToTop:active { transform: scale(.94); }
 
-/* HERO */
+
 .hero { text-align: center; padding: 3.5rem 0 2rem; animation: fadeUp .8s ease both; }
 
 .avatar-wrap { position: relative; width: 124px; height: 124px; margin: 0 auto 1.75rem; }
@@ -233,7 +233,7 @@ body::before { content: none; }
   animation: pulse-dot 2s ease infinite;
 }
 
-/* SECTION */
+
 .section-label {
   font-family: "Baloo 2", sans-serif;
   font-size: .85rem;
@@ -254,7 +254,7 @@ body::before { content: none; }
   border-radius: 3px;
 }
 
-/* MARQUEE */
+
 .marquee-wrap {
   overflow: hidden;
   border-top: 3px solid #17171f;
@@ -277,7 +277,7 @@ body::before { content: none; }
   gap: 10px;
 }
 
-/* STATS */
+
 .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 2.25rem 0; }
 
 .stat-card {
@@ -308,7 +308,7 @@ body::before { content: none; }
 
 .stat-label { font-size: .72rem; color: var(--muted); margin-top: 5px; font-weight: 700; }
 
-/* SKILLS */
+
 .skills-section,
 .github-stats-section,
 .projects-section,
@@ -355,7 +355,7 @@ body::before { content: none; }
   text-align: center;
 }
 
-/* GITHUB */
+
 .github-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 
 .github-stats-card-wrap {
@@ -400,7 +400,7 @@ body::before { content: none; }
   border-bottom: 2px solid var(--ink);
 }
 
-/* PROJECTS */
+
 .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
 
 .filter-chip {
@@ -493,7 +493,7 @@ body::before { content: none; }
   border: 1.5px solid var(--ink);
 }
 
-/* REACTIONS */
+
 .reaction-row {
   display: flex;
   gap: 6px;
@@ -530,7 +530,7 @@ body::before { content: none; }
 .rxn-btn.rxn-active-star { background: var(--accent4); }
 .rxn-btn.rxn-pop { animation: rxnPop .3s cubic-bezier(.34,1.56,.64,1); }
 
-/* MEOW */
+
 .meow-section { text-align: center; margin: 2.5rem 0 .5rem; }
 
 .meow-btn {
@@ -565,7 +565,7 @@ body::before { content: none; }
   padding: 0 1rem;
 }
 
-/* LINKS */
+
 .links-grid { display: flex; flex-direction: column; gap: 12px; }
 
 .link-btn {
@@ -605,7 +605,7 @@ body::before { content: none; }
 .link-sub { font-size: .72rem; color: var(--muted); font-family: "Space Mono", monospace; margin-top: 2px; overflow-wrap: break-word; }
 .link-arrow { color: var(--ink); font-size: 1rem; }
 
-/* CONTACT */
+
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -667,7 +667,7 @@ body::before { content: none; }
 .contact-status.success { color: var(--accent1); }
 .contact-status.error { color: var(--accent2); }
 
-/* NAV */
+
 .site-nav { position: sticky; top: 5px; z-index: 80; display: flex; justify-content: center; padding: 10px 0; }
 
 .site-nav-inner {
@@ -723,7 +723,7 @@ body::before { content: none; }
   touch-action: manipulation;
 }
 
-/* FIXED WIDGETS */
+
 #now-playing,
 .cmd-hint-btn {
   position: fixed;
@@ -804,7 +804,7 @@ body::before { content: none; }
   font-size: .6rem;
 }
 
-/* TOAST */
+
 #welcome-toast {
   position: fixed;
   bottom: -100px;
@@ -840,7 +840,7 @@ body::before { content: none; }
 
 .toast-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .85rem; margin-left: 4px; }
 
-/* PROGRESS */
+
 #scroll-progress {
   position: fixed;
   top: 0; left: 0;
@@ -852,7 +852,7 @@ body::before { content: none; }
   transition: width .08s linear;
 }
 
-/* MODAL */
+
 .modal-overlay, .cmd-overlay {
   position: fixed;
   inset: 0;
@@ -978,7 +978,7 @@ body::before { content: none; }
 .modal-btn-primary { background: var(--accent3); }
 .modal-btn-secondary { background: var(--accent5); }
 
-/* COMMAND PALETTE */
+
 .cmd-overlay {
   z-index: 600;
   align-items: flex-start;
@@ -1070,7 +1070,7 @@ body::before { content: none; }
 
 .cmd-footer-hint { font-family: "Space Mono", monospace; font-size: .6rem; font-weight: 700; color: #6b6b80; }
 
-/* FOOTER */
+
 .divider { display: flex; align-items: center; gap: 1rem; margin: 2.5rem 0 0; }
 .divider-line { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); opacity: .3; }
 .divider-icon { font-size: 1.1rem; opacity: .6; }
@@ -1078,7 +1078,7 @@ body::before { content: none; }
 .footer { text-align: center; padding-top: 2.5rem; font-family: "Space Mono", monospace; font-size: .66rem; color: var(--muted); }
 .footer .heart { color: var(--accent2); }
 
-/* ACCESSIBILITY */
+
 .skip-link {
   position: fixed;
   top: -60px;
@@ -1107,7 +1107,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
-/* DARK VARIANT */
+
 body.light {
   --bg: #000000;
   --surface: #000000;
