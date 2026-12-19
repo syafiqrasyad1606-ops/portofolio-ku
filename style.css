@@ -1,7 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
-
-
 :root {
+  --font-head: "Comfortaa", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Comfortaa", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
   --bg: #ffffff;
   --surface: #ffffff;
   --card: #ffffff;
@@ -67,7 +68,7 @@ img, svg { max-width: 100%; height: auto; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   min-height: 100vh;
   overflow-x: hidden;
@@ -95,7 +96,7 @@ body {
 
 .narrow { max-width: 680px; margin: 0 auto; }
 
-#section-hero, #section-whatdo, #section-journey, #section-skills, #section-github,
+#section-hero, #section-about, #section-whatdo, #section-journey, #section-skills, #section-github,
 #section-projects, #section-links, #section-contact {
   scroll-margin-top: 80px;
 }
@@ -187,7 +188,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -205,7 +206,7 @@ body {
 }
 
 .hero-name {
-  font-family: "Baloo 2", sans-serif;
+  font-family: var(--font-head);
   font-size: clamp(2.5rem, 6.2vw, 4.6rem);
   font-weight: 700;
   line-height: 1.02;
@@ -219,7 +220,7 @@ body {
 .typing-wrap { display: inline-flex; align-items: center; min-height: 1.8em; margin-bottom: .6rem; }
 
 .typing-text {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: clamp(.9rem, 2.6vw, 1.15rem);
   font-weight: 700;
   color: var(--text);
@@ -252,7 +253,7 @@ body {
   padding: 12px 26px;
   border-radius: 100px;
   border: 2px solid var(--ink);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: .9rem;
   font-weight: 700;
   text-decoration: none;
@@ -297,7 +298,7 @@ body {
    SECTION LABEL
    ========================================================= */
 .section-label {
-  font-family: "Baloo 2", sans-serif;
+  font-family: var(--font-head);
   font-size: .85rem;
   font-weight: 700;
   color: var(--ink);
@@ -344,7 +345,7 @@ body {
 
 .stat-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
 
-.stat-num { font-family: "Baloo 2", sans-serif; font-size: 2.1rem; font-weight: 700; color: var(--accent1); line-height: 1.3; }
+.stat-num { font-family: var(--font-head); font-size: 2.1rem; font-weight: 700; color: var(--accent1); line-height: 1.3; }
 .stat-num-sm { font-size: 1.5rem; padding: .35rem 0; }
 
 .stat-label { font-size: .72rem; color: var(--muted); margin-top: 5px; font-weight: 700; }
@@ -384,14 +385,8 @@ body {
 .whatdo-item:nth-child(2) .whatdo-icon { background: var(--accent3); }
 .whatdo-item:nth-child(3) .whatdo-icon { background: var(--accent2); }
 
-.whatdo-item h3 { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; line-height: 1.2; color: var(--ink); }
+.whatdo-item h3 { font-family: var(--font-head); font-size: 1.05rem; line-height: 1.2; color: var(--ink); }
 .whatdo-item p { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 3px; }
-
-#section-about .about-photo,
-#section-about .about-photo-card,
-#section-about .about-photos {
-  display: none;
-}
 
 /* =========================================================
    JOURNEY / TIMELINE
@@ -423,7 +418,7 @@ body {
 
 .tl-when {
   display: inline-block;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .62rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -436,7 +431,7 @@ body {
   margin-bottom: 6px;
 }
 
-.tl-item h3 { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; line-height: 1.25; color: var(--ink); }
+.tl-item h3 { font-family: var(--font-head); font-size: 1.05rem; line-height: 1.25; color: var(--ink); }
 .tl-item p { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 2px; }
 
 /* =========================================================
@@ -446,7 +441,7 @@ body {
 .skill-group:last-child { margin-bottom: 0; }
 
 .skill-group-title {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .68rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -475,7 +470,7 @@ body {
 .skill-icon-item img { width: 36px; height: 36px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; }
 
 .skill-icon-item span {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .66rem;
   font-weight: 700;
   color: var(--text);
@@ -517,7 +512,7 @@ body {
 .github-stats-link {
   display: inline-block;
   margin-top: 12px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 700;
   color: var(--ink);
@@ -531,7 +526,7 @@ body {
 .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
 
 .filter-chip {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 700;
   background: var(--card);
@@ -591,7 +586,7 @@ body {
 .project-top { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 7px; }
 
 .project-name {
-  font-family: "Baloo 2", sans-serif;
+  font-family: var(--font-head);
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--ink);
@@ -614,7 +609,7 @@ body {
 .project-tags, .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .project-tag, .modal-tag {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .62rem;
   font-weight: 700;
   padding: 3px 10px;
@@ -645,7 +640,7 @@ body {
   border: 2px solid var(--ink);
   border-radius: 100px;
   padding: 5px 13px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .68rem;
   font-weight: 700;
   color: var(--ink);
@@ -668,7 +663,7 @@ body {
 .meow-section { text-align: center; margin: 2.5rem 0 .5rem; }
 
 .meow-btn {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 700;
   background: var(--card);
@@ -692,7 +687,7 @@ body {
 
 .meow-output {
   margin-top: .65rem;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
   color: var(--muted);
   min-height: 1.2rem;
@@ -736,8 +731,8 @@ body {
 .link-icon img { display: block; width: 22px; height: 22px; filter: brightness(0) invert(1); }
 
 .link-text { flex: 1; min-width: 0; }
-.link-name { display: block; font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: .95rem; color: var(--ink); }
-.link-sub { display: block; font-size: .72rem; color: var(--muted); font-family: "Space Mono", monospace; margin-top: 2px; overflow-wrap: anywhere; }
+.link-name { display: block; font-family: var(--font-head); font-weight: 700; font-size: .95rem; color: var(--ink); }
+.link-sub { display: block; font-size: .72rem; color: var(--muted); font-family: var(--font-mono); margin-top: 2px; overflow-wrap: anywhere; }
 .link-arrow { color: var(--ink); font-size: 1rem; }
 
 /* =========================================================
@@ -757,7 +752,7 @@ body {
 .form-row { display: flex; flex-direction: column; gap: 6px; }
 
 .form-row label {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .68rem;
   font-weight: 700;
   letter-spacing: .05em;
@@ -767,7 +762,7 @@ body {
 
 .form-row input,
 .form-row textarea {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: .9rem;
   color: var(--text);
   background: var(--card2);
@@ -783,7 +778,7 @@ body {
 
 .contact-submit {
   align-self: flex-start;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .78rem;
   font-weight: 700;
   background: var(--accent1);
@@ -800,7 +795,7 @@ body {
 .contact-submit:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 .contact-submit:disabled { opacity: .6; cursor: not-allowed; }
 
-.contact-status { font-family: "Space Mono", monospace; font-size: .75rem; font-weight: 700; min-height: 1rem; }
+.contact-status { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; min-height: 1rem; }
 .contact-status.success { color: var(--accent1); }
 .contact-status.error { color: var(--accent2); }
 
@@ -826,7 +821,7 @@ body {
 
 .nav-link {
   flex-shrink: 0;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 700;
   color: var(--muted);
@@ -849,7 +844,7 @@ body {
   background: transparent;
   font-size: .78rem;
   font-weight: 700;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   color: var(--ink);
   cursor: pointer;
   display: flex;
@@ -862,8 +857,7 @@ body {
 /* =========================================================
    FLOATING WIDGETS
    ========================================================= */
-#now-playing,
-.cmd-hint-btn {
+#now-playing {
   position: fixed;
   left: 1.25rem;
   z-index: 90;
@@ -875,7 +869,7 @@ body {
 }
 
 #now-playing {
-  bottom: 4.5rem;
+  bottom: 1.25rem;
   padding: 10px 14px;
   display: flex;
   align-items: center;
@@ -904,7 +898,7 @@ body {
 
 .np-track {
   display: block;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .62rem;
   color: var(--ink);
   font-weight: 700;
@@ -913,7 +907,7 @@ body {
   text-overflow: ellipsis;
 }
 
-.np-artist { display: block; font-family: "Space Mono", monospace; font-size: .58rem; color: var(--muted); }
+.np-artist { display: block; font-family: var(--font-mono); font-size: .58rem; color: var(--muted); }
 
 .np-bars { display: flex; align-items: flex-end; gap: 2px; height: 16px; flex-shrink: 0; }
 .np-bar { width: 3px; background: var(--accent1); border-radius: 2px; animation: npBar .7s ease infinite; }
@@ -921,28 +915,6 @@ body {
 .np-bar:nth-child(3) { animation-delay: .30s; }
 .np-bar:nth-child(4) { animation-delay: .45s; }
 .np-bar.paused { animation-play-state: paused; height: 4px; }
-
-.cmd-hint-btn {
-  bottom: 1.25rem;
-  padding: 6px 12px;
-  font-family: "Space Mono", monospace;
-  font-size: .62rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  touch-action: manipulation;
-}
-
-.cmd-hint-btn kbd, .cmd-kbd {
-  background: var(--card2);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: .6rem;
-  font-family: inherit;
-}
 
 /* toast dipindah ke tengah bawah supaya gak numpuk sama tombol back-to-top */
 #welcome-toast {
@@ -958,7 +930,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
   font-weight: 700;
   color: var(--ink);
@@ -997,7 +969,7 @@ body {
 /* =========================================================
    MODAL + COMMAND PALETTE
    ========================================================= */
-.modal-overlay, .cmd-overlay {
+.modal-overlay {
   position: fixed;
   inset: 0;
   display: flex;
@@ -1016,7 +988,7 @@ body {
   backdrop-filter: blur(6px);
 }
 
-.modal-overlay.open, .cmd-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.modal-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
 .modal-box {
   background: var(--pop-bg);
@@ -1075,7 +1047,7 @@ body {
   justify-content: center;
   text-align: center;
   padding: 1rem;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 700;
   color: var(--pop-label);
@@ -1083,10 +1055,10 @@ body {
 
 .modal-emoji { font-size: 2.8rem; margin-bottom: .75rem; display: block; }
 
-.modal-title { font-family: "Baloo 2", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--pop-text); margin-bottom: .5rem; }
+.modal-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; color: var(--pop-text); margin-bottom: .5rem; }
 
 .modal-subtitle {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .7rem;
   font-weight: 700;
   color: var(--accent1);
@@ -1098,7 +1070,7 @@ body {
 .modal-desc { font-size: .92rem; color: var(--pop-muted); line-height: 1.8; margin-bottom: 1.25rem; }
 
 .modal-section-title {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .65rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -1126,7 +1098,7 @@ body {
   gap: 8px;
   padding: 11px 20px;
   border-radius: 12px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 700;
   text-decoration: none;
@@ -1140,106 +1112,6 @@ body {
 .modal-btn-primary { background: var(--accent3); }
 .modal-btn-secondary { background: var(--accent5); }
 
-.cmd-overlay {
-  z-index: 600;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: clamp(3rem, 12vh, 8rem);
-  background: rgba(23,23,31,.5);
-  backdrop-filter: blur(8px);
-}
-
-.cmd-box {
-  background: var(--pop-bg);
-  color: var(--pop-text);
-  border: 3px solid var(--pop-border);
-  border-radius: 18px;
-  width: 100%;
-  max-width: 520px;
-  max-height: 80vh;
-  max-height: 80dvh;
-  margin: 0 1.25rem;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 8px 8px 0 var(--pop-border);
-  transform: translateY(-16px) scale(.97);
-  transition: transform .25s cubic-bezier(.34,1.56,.64,1);
-}
-
-.cmd-overlay.open .cmd-box { transform: translateY(0) scale(1); }
-
-.cmd-input-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 1rem 1.25rem;
-  border-bottom: 2.5px solid var(--pop-border);
-  background: var(--pop-soft);
-  flex-shrink: 0;
-}
-
-.cmd-box .cmd-kbd { color: var(--pop-text); border-color: var(--pop-border); background: var(--pop-bg); }
-
-.cmd-input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: "Space Mono", monospace;
-  font-size: .9rem;
-  color: var(--pop-text);
-}
-
-.cmd-input::placeholder { color: var(--pop-label); }
-
-.cmd-results { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: .5rem 0; }
-
-.cmd-empty { padding: 1.5rem 1.25rem; text-align: center; font-family: "Space Mono", monospace; font-size: .8rem; color: var(--pop-label); }
-
-.cmd-section-header {
-  font-family: "Space Mono", monospace;
-  font-size: .6rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--pop-label);
-  padding: .5rem 1.25rem .3rem;
-}
-
-.cmd-item { display: flex; align-items: center; gap: 12px; padding: .7rem 1.25rem; cursor: pointer; transition: background .15s ease; }
-.cmd-item:hover, .cmd-item.active { background: var(--pop-soft); }
-
-.cmd-item-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--pop-bg);
-  border: 2px solid var(--pop-border);
-  flex-shrink: 0;
-}
-
-.cmd-item-text { flex: 1; min-width: 0; }
-.cmd-item-name { font-size: .88rem; color: var(--pop-text); font-weight: 700; }
-.cmd-item-sub { font-family: "Space Mono", monospace; font-size: .65rem; color: var(--pop-label); }
-
-.cmd-footer {
-  border-top: 2.5px solid var(--pop-border);
-  padding: .6rem 1.25rem;
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-  background: var(--pop-soft);
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
-
-.cmd-footer-hint { font-family: "Space Mono", monospace; font-size: .6rem; font-weight: 700; color: var(--pop-label); }
-
 /* =========================================================
    FOOTER
    ========================================================= */
@@ -1247,7 +1119,7 @@ body {
 .divider-line { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); opacity: .3; }
 .divider-icon { font-size: 1.1rem; opacity: .6; }
 
-.footer { text-align: center; padding-top: 2.5rem; font-family: "Space Mono", monospace; font-size: .66rem; color: var(--muted); }
+.footer { text-align: center; padding-top: 2.5rem; font-family: var(--font-mono); font-size: .66rem; color: var(--muted); }
 .footer .heart { color: var(--accent2); }
 
 /* =========================================================
@@ -1265,7 +1137,7 @@ body {
   border: 2.5px solid var(--ink);
   box-shadow: var(--shadow-sm);
   text-decoration: none;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
 }
 
@@ -1326,8 +1198,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    ========================================================= */
 .container { padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); }
 .site-nav { padding-top: max(10px, env(safe-area-inset-top)); }
-.cmd-hint-btn { bottom: max(1.25rem, env(safe-area-inset-bottom)); left: max(1.25rem, env(safe-area-inset-left)); }
-#now-playing { bottom: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom))); left: max(1.25rem, env(safe-area-inset-left)); }
+#now-playing { bottom: max(1.25rem, calc(1.25rem + env(safe-area-inset-bottom))); left: max(1.25rem, env(safe-area-inset-left)); }
 #welcome-toast.show { bottom: max(1.5rem, calc(1.5rem + env(safe-area-inset-bottom))); }
 #backToTop { bottom: max(30px, calc(30px + env(safe-area-inset-bottom))); right: max(30px, env(safe-area-inset-right)); }
 
@@ -1370,10 +1241,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .modal-actions { flex-direction: column; }
   .modal-btn { min-width: 100%; }
 
-  .cmd-overlay { padding-top: 2.25rem; padding-left: .5rem; padding-right: .5rem; }
-  .cmd-box { margin: 0; }
-  .cmd-input-wrap { padding: .85rem 1rem; }
-  .cmd-item { padding: .65rem 1rem; }
 }
 
 @media (max-width: 360px) {

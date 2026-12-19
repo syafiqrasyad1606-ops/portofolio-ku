@@ -13,9 +13,6 @@
   // Foto di bagian paling atas (Hi! I am ...): PNG tanpa background, tampil melayang tanpa bingkai
   const heroPhoto = { src: "image/foto-about.png", alt: "Foto Syafiq Rasyad" };
 
-  // Foto di bagian About Me: card berbingkai, gantian otomatis (yang gagal dimuat dilewati)
-  const aboutPhotos = [];
-
   // Tombol CV di About Me. href = nama file PDF di folder yang sama dengan index.html; kosong = tombol disembunyikan.
   const aboutCV = { href: "Cv Rasyad new.pdf", label: "Download CV" };
 
@@ -98,45 +95,13 @@
     card.classList.add("cutout");
     firstImg.alt = heroPhoto.alt;
     firstImg.removeAttribute("width"); firstImg.removeAttribute("height");
-    firstImg.onerror = () => { firstImg.onerror = null; card.classList.remove("cutout"); firstImg.src = aboutPhotos[0].src; };   // PNG belum ada -> pakai foto card
+    firstImg.onerror = () => { firstImg.onerror = null; card.classList.remove("cutout"); firstImg.src = "SYAD.jpeg"; };   // PNG belum ada -> pakai foto card
     firstImg.src = heroPhoto.src;
-  }
-
-  /* ---------- foto bergantian (dipakai di About Me) ---------- */
-  function photoStack(photos) {
-    const stack = make("div", "photo-stack");
-    const imgs = photos.map((p, i) => {
-      const im = new Image();
-      im.alt = i ? "" : "Foto Syafiq Rasyad"; im.decoding = "async";
-      im.src = p.src;
-      im.style.objectPosition = p.pos || "center";
-      if (i === 0) im.classList.add("on");
-      stack.append(im);
-      return im;
-    });
-    if (!reduced && imgs.length > 1) {
-      let curEl = imgs[0];
-      setInterval(() => {
-        if (document.hidden) return;
-        const ok = imgs.filter((m) => m.complete && m.naturalWidth > 0);   // lewati foto yang rusak/belum ada
-        if (ok.length < 2) return;
-        const next = ok[(ok.indexOf(curEl) + 1) % ok.length];
-        const prev = curEl;
-        imgs.forEach((m) => (m.style.zIndex = ""));
-        prev.style.zIndex = 1;
-        next.style.zIndex = 2;
-        next.classList.add("on");
-        curEl = next;
-        setTimeout(() => prev !== next && prev.classList.remove("on"), 900);
-      }, 4200);
-    }
-    return stack;
   }
 
   /* ---------- 2. About Me ---------- */
   const about = make("section", "about reveal",
     `<div class="about-grid">
-       <div class="about-photo"><div class="photo-card"></div></div>
        <div class="about-head"><h2 class="about-title"><span>ABOUT</span><span>ME</span></h2></div>
        <div class="about-body">
          ${bio ? `<p class="about-text">${esc(bio)}</p>` : ""}
@@ -147,7 +112,6 @@
   about.id = "section-about";
   const narrow = $(".narrow");
   narrow.before(about);
-  $(".photo-card", about).append(photoStack(aboutPhotos));
 
   /* ---------- 3. Education ---------- */
   const edu = make("section", "edu-section", `<h2 class="section-label reveal">✦ Education</h2>`);
@@ -405,8 +369,6 @@
 
   document.addEventListener("click", (e) => {
     if (e.target.closest('.nav-link[data-target="section-projects"], .hero-cta a[href="#section-projects"]')) switchTab("projects", false);
-    const it = e.target.closest(".cmd-item");
-    if (it && $(".cmd-item-name", it)?.textContent === "Projects") switchTab("projects", false);
   }, true);
 
   /* ---------- 6. Preview gambar di card project + modal ---------- */
@@ -583,7 +545,7 @@
     "❤": "svg:heart", "🔥": "svg:fire", "⭐": "svg:star"
   };
   const MONO = new Set(["user", "email", "line-chart", "pencil", "journey", "badminton", "light-mode", "github"]);
-  const STRIP = "#meow-out,.cmd-section-header,.cmd-empty,.meow-btn,.modal-subtitle,.contact-status,.avail-pill";
+  const STRIP = "#meow-out,.meow-btn,.modal-subtitle,.contact-status,.avail-pill";
   const SVG = {
     heart: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
     star: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
@@ -651,9 +613,49 @@
       const a = $(".nav-link.active", navBar);
       if (!a || a === lastNav) return;
       lastNav = a;
+      if (navBar.scrollWidth <= navBar.clientWidth + 2) return;      // mode dropdown (HP): gak perlu geser
       const left = a.getBoundingClientRect().left - navBar.getBoundingClientRect().left + navBar.scrollLeft - (navBar.clientWidth - a.offsetWidth) / 2;
       navBar.scrollTo({ left: Math.max(0, left), behavior: smooth });
     }).observe(navBar, { attributes: true, attributeFilter: ["class"], subtree: true });
+  }
+
+  /* ---------- 12. Menu: scrollspy untuk "About" + tombol Menu (dropdown di HP) ---------- */
+  const setActiveNav = (target) => $$(".nav-link").forEach((l) => {
+    const on = l === target;
+    l.classList.toggle("active", on);
+    if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+  });
+  const aboutLink = $('.nav-link[data-target="section-about"]');
+  if (aboutLink) new IntersectionObserver((en) => {
+    en.forEach((x) => { if (x.isIntersecting) setActiveNav(aboutLink); });
+  }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 }).observe(about);
+
+  const siteNav = $("#siteNav"), menuBtn = $("#navMenuBtn");
+  if (siteNav && menuBtn && navBar) {
+    const setOpen = (o) => { siteNav.classList.toggle("open", o); menuBtn.setAttribute("aria-expanded", String(o)); };
+    menuBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!siteNav.classList.contains("open")); });
+    navBar.addEventListener("click", (e) => { if (e.target.closest(".nav-link")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (!siteNav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+    addEventListener("resize", () => { if (innerWidth > 860) setOpen(false); }, { passive: true });
+  }
+
+  /* ---------- 13. Layar lebar (laptop/PC): menu otomatis sembunyi saat scroll turun, muncul lagi saat scroll naik ---------- */
+  // (di HP/tablet kecil yang dipakai tombol Menu dropdown, jadi efek ini cuma aktif di CSS >= 861px)
+  if (siteNav) {
+    let lastY = scrollY, navTick = false;
+    addEventListener("scroll", () => {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(() => {
+        navTick = false;
+        const y = scrollY, dy = y - lastY;
+        if (y < 80) siteNav.classList.remove("nav-hidden");                    // di paling atas: selalu tampil
+        else if (dy > 8) siteNav.classList.add("nav-hidden");                  // scroll turun: sembunyi
+        else if (dy < -8) siteNav.classList.remove("nav-hidden");              // scroll naik: tampil
+        if (Math.abs(dy) > 8) lastY = y;
+      });
+    }, { passive: true });
   }
 
   updateCert();

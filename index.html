@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="extras.css">
 </head>
@@ -34,9 +34,14 @@
   <div id="scroll-progress"></div>
   <button id="backToTop" type="button" aria-label="Kembali ke atas">↑</button>
 
-  <nav class="site-nav" aria-label="Navigasi utama">
-    <div class="site-nav-inner">
+  <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+    <!-- tombol Menu: cuma tampil di HP / tablet kecil (dropdown) -->
+    <button class="nav-menu-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navMenu">
+      <span>Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <div class="site-nav-inner" id="navMenu">
       <a href="#section-hero" class="nav-link active" data-target="section-hero">Home</a>
+      <a href="#section-about" class="nav-link" data-target="section-about">About</a>
       <a href="#section-skills" class="nav-link" data-target="section-skills">Skills</a>
       <a href="#section-workflow" class="nav-link" data-target="section-workflow">Workflow</a>
       <a href="#section-projects" class="nav-link" data-target="section-projects">Projects</a>
@@ -71,10 +76,6 @@
 
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <button class="cmd-hint-btn" id="cmdHintBtn" type="button" aria-label="Buka command palette">
-    <kbd>Ctrl</kbd><kbd>K</kbd><span>Command palette</span>
-  </button>
-
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-box" id="modalBox">
       <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail project">✕</button>
@@ -91,24 +92,6 @@
       <div class="modal-section-title">Highlights</div>
       <div class="modal-highlights" id="modalHighlights"></div>
       <div class="modal-actions" id="modalActions"></div>
-    </div>
-  </div>
-
-  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
-    <div class="cmd-box" id="cmdBox">
-      <div class="cmd-input-wrap">
-        <span aria-hidden="true">⌘</span>
-        <input class="cmd-input" id="cmdInput" type="text"
-               placeholder="Cari sesuatu... (project, link, section)"
-               aria-label="Cari section, project, atau link" autocomplete="off">
-        <span class="cmd-kbd">ESC</span>
-      </div>
-      <div class="cmd-results" id="cmdResults"></div>
-      <div class="cmd-footer">
-        <span class="cmd-footer-hint">↑↓ navigasi</span>
-        <span class="cmd-footer-hint">↵ pilih</span>
-        <span class="cmd-footer-hint">ESC tutup</span>
-      </div>
     </div>
   </div>
 
@@ -905,151 +888,7 @@
 
     navSections.forEach((s) => navObserver.observe(s));
 
-    /* ============ COMMAND PALETTE ============ */
-    const cmdOverlay = $("cmdOverlay");
-    const cmdBox = $("cmdBox");
-    const cmdInput = $("cmdInput");
-    const cmdResults = $("cmdResults");
-
-    function scrollToSection(id) {
-      closeCmd();
-      $(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-    }
-
-    // Tiap item: section (grup), icon (emoji -> diganti PNG oleh extras.js), name, sub, action
-    const cmdItems = [
-      { section: "📍 Navigasi", icon: "👤", name: "About Me", sub: "Scroll ke about me", action: () => scrollToSection("section-about") },
-      { section: "📍 Navigasi", icon: "🧭", name: "Experience", sub: "Pengalaman organisasi", action: () => scrollToSection("section-journey") },
-      { section: "📍 Navigasi", icon: "🛠️", name: "Skills & Tools", sub: "Scroll ke skills", action: () => scrollToSection("section-skills") },
-      { section: "📍 Navigasi", icon: "🧩", name: "How I Work", sub: "Alur kerja dari desain sampai deploy", action: () => scrollToSection("section-workflow") },
-      { section: "📍 Navigasi", icon: "🚀", name: "Projects", sub: "Scroll ke projects", action: () => scrollToSection("section-projects") },
-      { section: "📍 Navigasi", icon: "🔗", name: "Find Me At", sub: "Scroll ke links", action: () => scrollToSection("section-links") },
-      { section: "📍 Navigasi", icon: "✉️", name: "Contact Form", sub: "Scroll ke contact", action: () => scrollToSection("section-contact") },
-      ...PROJECTS.map((key) => ({
-        section: "🗂️ Projects",
-        icon: projectData[key].emoji,
-        name: projectData[key].title,
-        sub: projectData[key].tags.join(" · "),
-        action: () => openModal(key)
-      })),
-      { section: "🔗 Links", icon: "💼", name: "LinkedIn", sub: "linkedin.com/in/syafiqrasyad", action: () => window.open("https://linkedin.com/in/syafiqrasyad", "_blank", "noopener") },
-      { section: "🔗 Links", icon: "🐙", name: "GitHub", sub: "@syafiqrasyad1606-ops", action: () => window.open("https://github.com/syafiqrasyad1606-ops", "_blank", "noopener") },
-      { section: "🔗 Links", icon: "✉️", name: "Email", sub: "Syadodoi16@gmail.com", action: () => { window.location.href = "mailto:Syadodoi16@gmail.com"; } },
-      { section: "⚡ Actions", icon: "⬆️", name: "Kembali ke atas", sub: "Scroll ke paling atas", action: () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }) },
-      { section: "⚡ Actions", icon: "🌗", name: "Ganti tema", sub: "Dark / light mode", action: toggleTheme },
-      { section: "⚡ Actions", icon: "🐾", name: "Meow!", sub: "Easter egg rahasia", action: meow }
-    ];
-
-    let cmdActive = -1;
-    let filteredItems = [...cmdItems];
-    let cmdLastFocused = null;
-
-    function openCmd() {
-      cmdLastFocused = document.activeElement;
-      cmdOverlay.classList.add("open");
-      cmdOverlay.setAttribute("aria-hidden", "false");
-      cmdInput.value = "";
-      cmdActive = -1;
-      renderCmdResults("");
-      setTimeout(() => cmdInput.focus(), 60);
-    }
-
-    function closeCmd() {
-      if (!cmdOverlay.classList.contains("open")) return;
-      cmdOverlay.classList.remove("open");
-      cmdOverlay.setAttribute("aria-hidden", "true");
-      cmdActive = -1;
-      if (cmdLastFocused) cmdLastFocused.focus();
-    }
-
-    function renderCmdResults(query) {
-      const q = query.toLowerCase().trim();
-
-      filteredItems = q
-        ? cmdItems.filter((item) =>
-            item.name.toLowerCase().includes(q) ||
-            item.sub.toLowerCase().includes(q) ||
-            item.section.toLowerCase().includes(q))
-        : cmdItems;
-
-      if (!filteredItems.length) {
-        cmdResults.innerHTML = `<div class="cmd-empty">Gak ada hasil untuk "${escapeHtml(query)}" 😿</div>`;
-        return;
-      }
-
-      const grouped = new Map();
-      filteredItems.forEach((item) => {
-        if (!grouped.has(item.section)) grouped.set(item.section, []);
-        grouped.get(item.section).push(item);
-      });
-
-      let html = "";
-      let index = 0;
-
-      grouped.forEach((items, section) => {
-        html += `<div class="cmd-section-header">${escapeHtml(section)}</div>`;
-        items.forEach((item) => {
-          const i = index++;
-          html += `<div class="cmd-item${i === cmdActive ? " active" : ""}" data-idx="${i}" role="option" aria-selected="${i === cmdActive}">
-              <div class="cmd-item-icon">${escapeHtml(item.icon)}</div>
-              <div class="cmd-item-text">
-                <div class="cmd-item-name">${escapeHtml(item.name)}</div>
-                <div class="cmd-item-sub">${escapeHtml(item.sub)}</div>
-              </div>
-              <span aria-hidden="true">↵</span>
-            </div>`;
-        });
-      });
-
-      cmdResults.innerHTML = html;
-    }
-
-    cmdResults.addEventListener("click", (e) => {
-      const item = e.target.closest(".cmd-item");
-      if (item) runCmdItem(Number(item.dataset.idx));
-    });
-
-    function runCmdItem(index) {
-      const item = filteredItems[index];
-      if (!item) return;
-      closeCmd();
-      item.action();
-    }
-
-    cmdInput.addEventListener("input", (e) => {
-      cmdActive = -1;
-      renderCmdResults(e.target.value);
-    });
-
-    cmdInput.addEventListener("keydown", (e) => {
-      const total = filteredItems.length;
-
-      if (e.key === "Escape") { closeCmd(); return; }
-      if (!total) return;
-
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        cmdActive = (cmdActive + 1) % total;
-        renderCmdResults(e.target.value);
-        cmdResults.querySelector(".cmd-item.active")?.scrollIntoView({ block: "nearest" });
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        cmdActive = (cmdActive - 1 + total) % total;
-        renderCmdResults(e.target.value);
-        cmdResults.querySelector(".cmd-item.active")?.scrollIntoView({ block: "nearest" });
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        runCmdItem(cmdActive >= 0 ? cmdActive : 0);
-      }
-    });
-
-    cmdOverlay.addEventListener("click", (e) => {
-      if (e.target === cmdOverlay) closeCmd();
-    });
-
-    $("cmdHintBtn").addEventListener("click", openCmd);
-
-    // Tab tidak boleh "bocor" keluar dari modal / palette yang lagi terbuka
+    /* ============ KEYBOARD: Esc tutup popup, Tab tidak bocor keluar popup ============ */
     function trapTab(e, container) {
       if (e.key !== "Tab") return;
       const focusable = [...container.querySelectorAll('a[href], button:not([disabled]), input, textarea')]
@@ -1067,22 +906,8 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      const modalOpen = modalOverlay.classList.contains("open");
-      const cmdOpen = cmdOverlay.classList.contains("open");
-
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (modalOpen) return;
-        cmdOpen ? closeCmd() : openCmd();
-        return;
-      }
-      if (e.key === "Escape") {
-        closeCmd();
-        closeModal();
-        return;
-      }
-      if (modalOpen) trapTab(e, modalBox);
-      else if (cmdOpen) trapTab(e, cmdBox);
+      if (e.key === "Escape") { closeModal(); return; }
+      if (modalOverlay.classList.contains("open")) trapTab(e, modalBox);
     });
 
     /* ============ TYPING ============ */
