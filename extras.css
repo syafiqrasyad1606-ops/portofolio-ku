@@ -1,4 +1,6 @@
-:root{ --pf-bg: color-mix(in srgb, var(--accent1) 9%, var(--bg)); }
+:root{ --pf-bg:#edfaf0; --dot:rgba(0,0,0,.14); }
+:root.dark{ --pf-bg:#07140c; --dot:rgba(255,255,255,.14); }
+@supports (color: color-mix(in srgb, red, blue)){ :root{ --pf-bg: color-mix(in srgb, var(--accent1) 9%, var(--bg)); } }
 
 
 html, body { overflow-x: clip; }
@@ -69,10 +71,10 @@ html, body { overflow-x: clip; }
 .portal-hint{position:absolute;bottom:max(2rem,env(safe-area-inset-bottom));left:0;right:0;text-align:center;
   font-family:"Space Mono",monospace;font-size:.75rem;font-weight:700;color:var(--bg);opacity:var(--ho,1)}
 .portal-reveal{position:absolute;inset:0;clip-path:circle(var(--r,0%) at 50% 50%);
-  background:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
+  background:radial-gradient(var(--dot) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
 
 .pf-page{width:100vw;margin-left:calc(50% - 50vw);padding:2.5rem 0 3.5rem;border-bottom:3px solid var(--ink);
-  background:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
+  background:radial-gradient(var(--dot) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
 .pf-inner{max-width:1080px;margin:0 auto;padding:0 max(1.5rem,env(safe-area-inset-left))}
 @media (max-width:480px){.pf-inner{padding:0 1rem}}
 
@@ -96,7 +98,7 @@ html, body { overflow-x: clip; }
 .fd-peek > :nth-child(2){left:20%;rotate:2deg}
 .fd-peek > :nth-child(3){left:40%;rotate:8deg}
 .fd-front{position:absolute;left:0;right:0;bottom:0;height:60%;z-index:3;padding:.8rem 1rem;
-  background:color-mix(in srgb,var(--fc) 62%,#fff);border:2.5px solid var(--ink);border-radius:8px 18px 18px 18px;
+  background:var(--fc);background:color-mix(in srgb,var(--fc) 62%,#fff);border:2.5px solid var(--ink);border-radius:8px 18px 18px 18px;
   display:flex;flex-direction:column;justify-content:flex-end;transform-origin:50% 100%;
   transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .fd-front b{font-family:"Baloo 2",sans-serif;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1}
@@ -176,7 +178,8 @@ html, body { overflow-x: clip; }
 @media (max-width:640px){
   .car-wrap{--per:1.15;--gap:14px}
   .car-track{padding:12px 6px 20px;scroll-padding:0 6px}
-  .car-nav{display:none}
+  .car-nav{width:38px;height:38px;top:90px;font-size:1rem}
+  .car-nav.prev{left:-4px}.car-nav.next{right:-4px}
 }
 @media (prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}.car-dot{transition:none}}
 
@@ -212,18 +215,19 @@ html, body { overflow-x: clip; }
 .fly-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint;background:var(--bg)}
 .fly-topo{position:absolute;inset:-6%;color:var(--ink);opacity:.13;transform-origin:50% 50%;will-change:transform;pointer-events:none}
 .fly-topo svg{width:100%;height:100%;display:block}
-.fly .polaroid{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;margin:0;opacity:0;
+.fly .polaroid{position:absolute;left:var(--x);top:var(--y);margin:0;opacity:0;
   width:calc(clamp(120px,14vw,220px) * var(--sc,1) * var(--wm,1));max-width:42vw;
-  padding:8px 8px 6px;background:#fff;border:2.5px solid var(--ink);box-shadow:var(--shadow-md);text-align:center;
-  will-change:transform,opacity;backface-visibility:hidden;user-select:none}
-.fly .polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:34%;height:22px;translate:-50% 0;rotate:-4deg;
-  background:color-mix(in srgb,var(--accent5) 80%,transparent);border:2px solid var(--ink)}
-.fly .polaroid > img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/5);object-fit:cover;border:2px solid #17171f;background:var(--card2)}
-.fly .polaroid figcaption{font-family:"Baloo 2",sans-serif;font-weight:600;font-size:clamp(.7rem,1.4vw,.9rem);color:#17171f;padding-top:5px;line-height:1.2;overflow-wrap:anywhere}
-@media (max-width:640px){
-  .fly{height:420vh;margin-top:2.5rem}
-  .fly .polaroid{left:var(--mx);top:var(--my);width:calc(34vw * var(--sc,1) * min(var(--wm,1),1.12));max-width:46vw}
-  .fly .polaroid.no-m{display:none}
+  padding:8px 8px 6px;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);box-shadow:var(--shadow-md);text-align:center;
+  will-change:transform,opacity;backface-visibility:hidden;-webkit-user-select:none;user-select:none}
+.fly .polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:34%;height:22px;transform:translateX(-50%) rotate(-4deg);
+  background:var(--accent5);border:2px solid var(--ink)}
+@supports (color: color-mix(in srgb, red, blue)){.fly .polaroid::before{background:color-mix(in srgb,var(--accent5) 80%,transparent)}}
+.fly .polaroid > img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/5);object-fit:cover;border:2px solid var(--ink);background:var(--card2)}
+.fly .polaroid figcaption{font-family:"Baloo 2",sans-serif;font-weight:600;font-size:clamp(.7rem,1.4vw,.9rem);color:var(--ink);padding-top:5px;line-height:1.2;overflow-wrap:anywhere}
+/* HP + tablet tegak: kartu pakai posisi zigzag (--mx/--my), semua 12 foto tampil */
+@media (max-width:640px), (max-width:900px) and (orientation:portrait){
+  .fly{height:480vh;margin-top:2.5rem}
+  .fly .polaroid{left:var(--mx);top:var(--my);width:calc(clamp(120px,32vw,230px) * var(--sc,1) * min(var(--wm,1),1.12));max-width:46vw}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -279,7 +283,7 @@ svg.ico{fill:currentColor}
 
 /* ---------- Latar hijau bertitik: Find Me At + Send a Message (senada dgn Portofolio) ---------- */
 .band{width:100vw;margin-left:calc(50% - 50vw);padding:3rem 0 3.5rem;margin-top:3rem;border-block:3px solid var(--ink);
-  background:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
+  background:radial-gradient(var(--dot) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--pf-bg)}
 .band-inner{max-width:680px;margin:0 auto;padding:0 max(1.5rem,env(safe-area-inset-left))}
 .band .links-section{margin:0 0 2.5rem}
 .band .contact-section{margin:0}
@@ -290,8 +294,19 @@ svg.ico{fill:currentColor}
 .np-info{transition:opacity .16s ease,translate .16s ease}
 .np-info.swap{opacity:0;translate:0 5px}
 .np-track,.np-artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* di bawah 1180px widget disembunyikan supaya gak nutupin konten */
-@media (max-width:1180px){#now-playing,.cmd-hint-btn{display:none}}
+/* <=1180px (tablet & HP): widget jadi satu baris kecil di kiri-bawah (tombol cari bulat + pemutar musik), tetap kelihatan */
+@media (max-width:1180px){
+  .cmd-hint-btn{width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;
+    left:max(.75rem,env(safe-area-inset-left));bottom:max(.9rem,calc(.6rem + env(safe-area-inset-bottom)))}
+  .cmd-hint-btn kbd,.cmd-hint-btn span{display:none}
+  .cmd-hint-btn::before{content:"";display:block;width:13px;height:13px;border:2.5px solid var(--ink);border-radius:50%;transform:translate(-2px,-2px)}
+  .cmd-hint-btn::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:8px;background:var(--ink);border-radius:2px;
+    transform:translate(3px,3px) rotate(-45deg)}
+  #now-playing{height:44px;padding:0 12px 0 8px;gap:8px;max-width:min(230px,calc(100vw - 150px));
+    left:calc(max(.75rem,env(safe-area-inset-left)) + 52px);bottom:max(.9rem,calc(.6rem + env(safe-area-inset-bottom)))}
+  #now-playing .np-cover{width:28px;height:28px}
+  #welcome-toast.show{bottom:max(4.6rem,calc(4.6rem + env(safe-area-inset-bottom)))}
+}
 /* ---------- Foto hero: PNG tanpa background, melayang tanpa bingkai ---------- */
 .photo-card.cutout{aspect-ratio:auto;padding:0;background:none;border-radius:0;box-shadow:none;outline:0;transform:none;max-width:440px;transition:none}
 :root.dark .photo-card.cutout{box-shadow:none;outline:0}
@@ -300,3 +315,23 @@ svg.ico{fill:currentColor}
 
 /* ---------- About: fakta singkat + tombol CV ---------- */
 .about-cv{margin-top:1.1rem}
+
+/* ---------- Fallback untuk browser lama (iOS < 16, WebView in-app) ---------- */
+@supports not (overflow: clip){ html, body { overflow-x: visible; } }
+@supports not (color: color-mix(in srgb, red, blue)){
+  .btn:hover{box-shadow:0 6px 0 -1px rgba(128,128,128,.5)}
+  .tl-item{border-left:3px dashed rgba(128,128,128,.5)}
+  .tl-item:last-child{border-left-color:transparent}
+  .reaction-row{border-top:2px dashed rgba(128,128,128,.35)}
+  .nav-theme-toggle{border-left:2px solid rgba(128,128,128,.3)}
+}
+
+/* ---------- Layout HP ---------- */
+/* titik hijau "available" ikut rapi di tengah walau teksnya turun 2 baris */
+@media (max-width:860px){
+  .avail-pill{flex-direction:column;gap:8px;text-align:center;max-width:100%}
+}
+
+/* band hijau menyambung sampai footer */
+.band{margin-bottom:-5rem}
+@media (max-width:480px){.band{margin-bottom:-4rem}}

@@ -55,23 +55,23 @@
   // Galeri fly-through (Memory Wall). Tiap foto = satu kartu polaroid. Urutan array = urutan muncul saat di-scroll.
   // KOORDINAT SCATTER (gampang dikustom):
   //   x, y   = posisi tengah kartu di layar desktop, dalam % (0,0 = pojok kiri atas, 50,50 = tengah). Jaga di kisaran 20-80 biar gak mepet pinggir
-  //   mx, my = posisi di HP (layar tegak). Kalau dikosongkan, kartu itu disembunyikan di HP supaya gak sesak
+  //   mx, my = (opsional) posisi manual di HP / tablet tegak. Kalau dikosongkan, otomatis zigzag. Semua foto tetap tampil di HP
   //   r      = kemiringan awal (derajat)     s = ukuran relatif (1 = normal)
   //   d      = kedalaman: makin besar = makin "dekat kamera" (membesar lebih cepat & terbang lebih jauh saat fase fly-through)
   //   ar     = lebar / tinggi foto (opsional, biar gak loncat saat dimuat)     pos = bagian foto yang difokuskan
   const gallery = [
-    { src: "image/memory/good-old-days.jpg",   cap: "yearbook photo",   ar: 1.072, x: 50, y: 47, r: -3, d: 0.8, s: 1.0,  mx: 50, my: 46 },
-    { src: "image/memory/class-photo.jpg",     cap: "UI/UX team",     ar: 1.053, x: 37, y: 59, r: 4,  d: 1.1, s: 0.95, mx: 31, my: 60 },
-    { src: "image/memory/campus-day.jpg",      cap: "Campus Day",      ar: 1.025, x: 63, y: 58, r: -4, d: 1.0, s: 0.95, mx: 69, my: 58 },
-    { src: "image/memory/hanging-out.jpg",     cap: "Full Team",     ar: 1.333, x: 44, y: 31, r: 5,  d: 1.2, s: 0.9,  mx: 36, my: 33 },
-    { src: "image/memory/selfie-time.jpg",     cap: "Peeps",     ar: 1.333, x: 29, y: 44, r: -5, d: 1.3, s: 0.9,  mx: 66, my: 34 },
-    { src: "image/memory/campus-trip.jpg",     cap: "Batik Day",     ar: 1.244, x: 71, y: 42, r: 4,  d: 1.1, s: 0.95, mx: 50, my: 72 },
-    { src: "image/memory/pkm.jpg",             cap: "PKM",             ar: 1.404, x: 56, y: 69, r: -3, d: 0.9, s: 0.9,  mx: 50, my: 24 },
+    { src: "image/memory/good-old-days.jpg",   cap: "yearbook photo",   ar: 1.072, x: 50, y: 47, r: -3, d: 0.8, s: 1.0 },
+    { src: "image/memory/class-photo.jpg",     cap: "UI/UX team",     ar: 1.053, x: 37, y: 59, r: 4,  d: 1.1, s: 0.95 },
+    { src: "image/memory/campus-day.jpg",      cap: "Campus Day",      ar: 1.025, x: 63, y: 58, r: -4, d: 1.0, s: 0.95 },
+    { src: "image/memory/hanging-out.jpg",     cap: "Full Team",     ar: 1.333, x: 44, y: 31, r: 5,  d: 1.2, s: 0.9 },
+    { src: "image/memory/selfie-time.jpg",     cap: "Peeps",     ar: 1.333, x: 29, y: 44, r: -5, d: 1.3, s: 0.9 },
+    { src: "image/memory/campus-trip.jpg",     cap: "Batik Day",     ar: 1.244, x: 71, y: 42, r: 4,  d: 1.1, s: 0.95 },
+    { src: "image/memory/pkm.jpg",             cap: "PKM",             ar: 1.404, x: 56, y: 69, r: -3, d: 0.9, s: 0.9 },
     { src: "image/memory/campus-squad.jpg",    cap: "15.3A.05",    ar: 2.165, x: 31, y: 73, r: -4, d: 1.4, s: 0.9 },
     { src: "image/memory/ubsi-vibes.jpg",      cap: "Library",      ar: 1.919, x: 67, y: 25, r: 5,  d: 1.3, s: 0.9 },
     { src: "image/memory/sma-class.jpg",       cap: "Teacher's Day",       ar: 1.815, x: 73, y: 72, r: 3,  d: 1.5, s: 0.85 },
     { src: "image/memory/semot.jpg",           cap: "Semot",           ar: 1.786, x: 24, y: 27, r: -4, d: 1.2, s: 0.85 },
-    { src: "image/memory/campus-day-crew.jpg", cap: "K3", ar: 0.88,  x: 78, y: 56, r: 4,  d: 1.0, s: 0.8,  mx: 50, my: 84, pos: "center 30%" }
+    { src: "image/memory/campus-day-crew.jpg", cap: "K3", ar: 0.88,  x: 78, y: 56, r: 4,  d: 1.0, s: 0.8, pos: "center 30%" }
   ];
   /* ========================================================== */
 
@@ -450,7 +450,7 @@
   }
 
   /* ---------- 7. Galeri fly-through: kartu polaroid tersebar, scroll-linked parallax zoom ---------- */
-  const mq = matchMedia("(max-width:640px)");
+  const mq = matchMedia("(max-width:640px), (max-width:900px) and (orientation:portrait)");   // HP & tablet tegak
   const flyEl = make("section", "fly", `<div class="fly-stage"><div class="fly-topo" aria-hidden="true"></div></div>`);
   flyEl.id = "section-memory";
   const flyStage = $(".fly-stage", flyEl);
@@ -479,17 +479,27 @@
     fig.style.setProperty("--ar", r.toFixed(3));
     fig.style.setProperty("--wm", (r > 1 ? Math.min(1.5, 1 + (r - 1) * 0.5) : 1).toFixed(3));
   };
-  const flyCards = gallery.map((it) => {
+  // slot zigzag untuk HP (x%, y%): kiri-kanan bergantian, dipakai berulang tiap 6 foto
+  const MOBILE_SLOTS = [[32, 20], [68, 30], [32, 44], [68, 54], [32, 68], [68, 78]];
+  const flyCards = gallery.map((it, i) => {
+    const slot = MOBILE_SLOTS[i % MOBILE_SLOTS.length];
+    const mx = it.mx ?? slot[0], my = it.my ?? slot[1];
     const fig = make("figure", "polaroid");
-    fig.style.cssText = `--x:${it.x}%;--y:${it.y}%;--mx:${it.mx ?? it.x}%;--my:${it.my ?? it.y}%;--sc:${it.s || 1};z-index:${Math.round((it.d || 1) * 10)}`;
-    if (it.mx == null) fig.classList.add("no-m");
-    fig.innerHTML = `<img src="${esc(it.src)}" alt="${esc(it.cap)}" loading="lazy" decoding="async" draggable="false" style="object-position:${esc(it.pos || "center")}"><figcaption>${esc(it.cap)}</figcaption>`;
+    fig.style.cssText = `--x:${it.x}%;--y:${it.y}%;--mx:${mx}%;--my:${my}%;--sc:${it.s || 1};z-index:${Math.round((it.d || 1) * 10)}`;
+    fig.innerHTML = `<img alt="${esc(it.cap)}" decoding="async" draggable="false" style="object-position:${esc(it.pos || "center")}"><figcaption>${esc(it.cap)}</figcaption>`;
     const im = $("img", fig);
     if (it.ar) fitShape(fig, it.ar);
     im.addEventListener("load", () => { if (!it.ar && im.naturalWidth) fitShape(fig, im.naturalWidth / im.naturalHeight); });
-    im.onerror = () => fig.remove();
+    // dimuat langsung (bukan lazy) supaya aman di in-app browser; kalau gagal, coba sekali lagi baru disembunyikan
+    let tries = 0;
+    im.onerror = () => {
+      if (tries++ < 1) { setTimeout(() => { im.src = it.src + (it.src.includes("?") ? "&" : "?") + "r=1"; }, 600); return; }
+      console.warn("[memory wall] foto gagal dimuat, cek nama file & huruf besar/kecil:", it.src);
+      fig.remove();
+    };
+    im.src = it.src;
     flyStage.append(fig);
-    return { el: fig, it, d: it.d || 1 };
+    return { el: fig, it, mx, my, d: it.d || 1 };
   });
   pf.append(flyEl);
   const flyTopo = $(".fly-topo", flyEl);
@@ -501,16 +511,18 @@
   //   muncul (zoom-in kecil) -> diam sebentar (LIFE) -> terbang ke tepi layar sambil membesar & berotasi (FLY) -> memudar
   // Foto berikutnya muncul selagi foto sebelumnya sudah terbang, jadi terasa seperti antrean yang bergerak ke kamera.
   // Sisa scroll setelah foto terakhir hilang = layar kosong (latar topografi saja) = jeda sebelum section berikutnya.
-  const FLY_START = 0.02, FLY_END = 0.9, LIFE = 0.17, FLY = 0.26, APPEAR = 0.07;
+  const FLY_START = 0.02, FLY_END = 0.9, LIFE_D = 0.17, FLY_D = 0.26, APPEAR = 0.07;
   function renderFly(p) {
     const m = mq.matches;
     if (p === lastP && m === lastM) return;
     lastP = p; lastM = m;
     flyTopo.style.transform = `scale(${(1 + p * 0.3).toFixed(3)})`;
-    const shown = flyCards.filter((c) => c.el.isConnected && !(m && c.it.mx == null));
+    const shown = flyCards.filter((c) => c.el.isConnected);
+    // di HP umur kartu dipendekin supaya cuma ~6 foto di layar sekaligus (gak numpuk)
+    const LIFE = m ? 0.09 : LIFE_D, FLY = m ? 0.22 : FLY_D;
     const step = (FLY_END - FLY_START - LIFE - FLY) / Math.max(1, shown.length - 1);   // jarak waktu antar foto muncul
     shown.forEach((c, i) => {
-      const x = m ? c.it.mx : c.it.x, y = m ? c.it.my : c.it.y;
+      const x = m ? c.mx : c.it.x, y = m ? c.my : c.it.y;
       let dx = (x - 50) / 50, dy = (y - 50) / 50;
       let len = Math.hypot(dx, dy);
       if (len < 0.2) { dx = Math.cos(i * 2.4) * 0.25; dy = Math.sin(i * 2.4) * 0.25; len = 0.25; }   // kartu di tengah tetap punya arah terbang
@@ -524,7 +536,7 @@
       const rot = (c.it.r || 0) + (dx < 0 ? -1 : 1) * e * c.d * 10;              // tambahan rotasi
       const sc = (0.6 + 0.4 * inT) * (1 + e * c.d * (m ? 2.2 : 3));              // zoom-in kecil saat muncul, membesar saat terbang
       const out = 1 - clamp((u - 0.55) / 0.45);                                  // memudar di akhir terbang
-      c.el.style.transform = `translate3d(${tx.toFixed(2)}vw,${(ty + (1 - inT) * 4).toFixed(2)}vh,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      c.el.style.transform = `translate(-50%,-50%) translate3d(${tx.toFixed(2)}vw,${(ty + (1 - inT) * 4).toFixed(2)}vh,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       c.el.style.opacity = (inT * out).toFixed(3);
     });
   }
@@ -645,6 +657,19 @@
     if (m.type === "characterData") fixText(m.target);
     m.addedNodes.forEach(walk);
   })).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  /* ---------- 11. Menu atas: link aktif otomatis digeser ke tengah (penting di HP) ---------- */
+  const navBar = $(".site-nav-inner");
+  if (navBar) {
+    let lastNav = null;
+    new MutationObserver(() => {
+      const a = $(".nav-link.active", navBar);
+      if (!a || a === lastNav) return;
+      lastNav = a;
+      const left = a.getBoundingClientRect().left - navBar.getBoundingClientRect().left + navBar.scrollLeft - (navBar.clientWidth - a.offsetWidth) / 2;
+      navBar.scrollTo({ left: Math.max(0, left), behavior: smooth });
+    }).observe(navBar, { attributes: true, attributeFilter: ["class"], subtree: true });
+  }
 
   updateCert();
   onScroll();

@@ -424,8 +424,6 @@
             </form>
           </section>
 
-        </div>
-      </div>
 
       <div class="meow-section reveal">
         <button class="meow-btn" id="meowBtn" type="button">psst... Could you click this? 🐾</button>
@@ -439,9 +437,11 @@
       </div>
 
       <footer class="footer reveal">
-        <p>made with <span class="heart">♥</span> a cup of coffee &nbsp;🐱 © <span id="year">2026</span> Syafiq Rasyad</p>
-        <p class="footer-sub">designed &amp; coded by Syafiq Rasyad</p>
+        <p>🐱 © <span id="year">2026</span> Syafiq Rasyad Dhiyaulrahman. All Rights Reserved.</p>
+
       </footer>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -737,7 +737,8 @@
       img.alt = "";
       img.onerror = () => { npCover.textContent = "🎵"; };
       img.src = t.cover;
-      npCover.replaceChildren(img);
+      npCover.textContent = "";          // (replaceChildren belum ada di iOS lama)
+      npCover.appendChild(img);
     }
     setCover(tracks[0]);
 

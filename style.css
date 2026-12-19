@@ -582,7 +582,7 @@ body {
 
 .project-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
 
-.project-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 7px; }
+.project-top { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 7px; }
 
 .project-name {
   font-family: "Baloo 2", sans-serif;
@@ -590,6 +590,7 @@ body {
   font-weight: 700;
   color: var(--ink);
   overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .project-arrow {
@@ -1332,10 +1333,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .deco-3 { display: none; }
 }
 
-@media (max-width: 640px) {
-  #now-playing, .cmd-hint-btn { display: none; }
-}
-
 @media (max-width: 480px) {
   .container { padding: 1.25rem 1rem 4rem; }
   .hero { padding: 1.5rem 0 1rem; }
@@ -1377,9 +1374,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-name { font-size: 2.1rem; }
   .stat-num { font-size: 1.5rem; }
   .stat-card { padding: .85rem .5rem; }
-}
-
-@media (max-height: 480px) and (orientation: landscape) {
-  #now-playing { display: none; }
-  .cmd-hint-btn span { display: none; }
 }
