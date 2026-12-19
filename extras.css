@@ -15,11 +15,9 @@ html, body { overflow-x: clip; }
 
 /* ---------- ABOUT ME ---------- */
 .about{position:relative;z-index:1;max-width:980px;margin:.5rem auto 3rem}
-.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-  grid-template-areas:"photo head" "photo body";gap:1rem clamp(1.5rem,5vw,3.5rem);align-items:center}
-.about-head{grid-area:head;align-self:end}
-.about-photo{grid-area:photo;justify-self:center;align-self:end;width:100%;max-width:440px}
-.about-photo .photo-card{margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr;grid-template-areas:"head" "body";gap:1rem clamp(1.5rem,5vw,3.5rem);align-items:start}
+.about-head{grid-area:head;justify-self:start}
+.about-photo{display:none}
 .about-body{grid-area:body;align-self:start}
 .about-title{display:flex;gap:.3em;flex-wrap:wrap;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1;
   font-size:clamp(2.6rem,8vw,4.8rem);color:var(--ink);text-shadow:4px 4px 0 var(--accent1)}
@@ -41,6 +39,12 @@ html, body { overflow-x: clip; }
   .about-head{align-self:auto;text-align:center}
   .about-title{justify-content:center}
   .about-photo{max-width:340px}
+}
+
+#section-about .about-photo,
+#section-about .about-photo-card,
+#section-about .about-photos {
+  display: none;
 }
 
 /* ---------- Education ---------- */

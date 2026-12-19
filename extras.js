@@ -14,10 +14,7 @@
   const heroPhoto = { src: "image/foto-about.png", alt: "Foto Syafiq Rasyad" };
 
   // Foto di bagian About Me: card berbingkai, gantian otomatis (yang gagal dimuat dilewati)
-  const aboutPhotos = [
-    { src: "SYAD.jpeg", pos: "center top" },
-    { src: "image/foto-formal.jpg", pos: "center top" }
-  ];
+  const aboutPhotos = [];
 
   // Tombol CV di About Me. href = nama file PDF di folder yang sama dengan index.html; kosong = tombol disembunyikan.
   const aboutCV = { href: "Cv Rasyad new.pdf", label: "Download CV" };
@@ -81,7 +78,7 @@
   const bio = bioEl ? bioEl.textContent.replace(/\s+/g, " ").trim() : "";
   bioEl?.remove();
 
-  /* ---------- 0. Typing text: cuma "Web Developer" + icon PNG ---------- */
+/* ---------- 0. Typing text: statis + icon PNG ---------- */
   const typingRoles = [{ text: "Web Developer", icon: "hacker" }];
   const oldTyping = $("#typingText");
   if (oldTyping) {
@@ -89,21 +86,9 @@
     ico.alt = "";
     ico.src = icon(typingRoles[0].icon);
     const txt = make("span", "typing-text");
+    txt.textContent = typingRoles[0].text;
     oldTyping.parentElement.prepend(ico);
-    oldTyping.replaceWith(txt);               // script typing lama jadi nulis ke elemen yang udah lepas, aman
-    if (reduced) txt.textContent = typingRoles[0].text;
-    else {
-      let ri = 0, ci = 0, del = false;
-      (function loop() {
-        const r = typingRoles[ri];
-        if (ci === 0 && !del) ico.src = icon(r.icon);
-        ci += del ? -1 : 1;
-        txt.textContent = r.text.slice(0, ci);
-        if (!del && ci === r.text.length) { del = true; setTimeout(loop, 2200); return; }
-        if (del && ci === 0) { del = false; ri = (ri + 1) % typingRoles.length; }
-        setTimeout(loop, del ? 45 : 90);
-      })();
-    }
+    oldTyping.replaceWith(txt);
   }
 
   /* ---------- 1. Hero: foto PNG melayang ---------- */

@@ -387,6 +387,12 @@ body {
 .whatdo-item h3 { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; line-height: 1.2; color: var(--ink); }
 .whatdo-item p { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 3px; }
 
+#section-about .about-photo,
+#section-about .about-photo-card,
+#section-about .about-photos {
+  display: none;
+}
+
 /* =========================================================
    JOURNEY / TIMELINE
    ========================================================= */
