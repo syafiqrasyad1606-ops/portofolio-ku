@@ -351,3 +351,9 @@ svg.ico{fill:currentColor}
   .site-nav.nav-hidden:not(:focus-within){transform:translateY(-140%)}
 }
 @media (prefers-reduced-motion:reduce){.site-nav{transition:none}}
+
+/* tombol "← Back" ke halaman hub (index.html) */
+.nav-back{flex-shrink:0;font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:var(--muted);text-decoration:none;
+  padding:7px 14px;border-radius:100px;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.nav-back:hover{color:var(--ink)}
+@media (max-width:860px){.nav-back{padding:12px 14px;font-size:.8rem;border-radius:12px}}

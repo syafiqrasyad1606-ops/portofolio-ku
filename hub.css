@@ -1,0 +1,54 @@
+/* ===== Halaman hub (index.html) — satu tema saja, tidak ikut light/dark portfolio ===== */
+:root{--hf-head:"Comfortaa",system-ui,sans-serif;--hf-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --h-ink:#0d0f1f;--h-card:#ffffff;--h-green:#4ade80;--h-shadow:5px 5px 0 var(--h-ink)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+.hub-body{min-height:100vh;min-height:100svh;background:#1c2145;font-family:var(--hf-head);color:var(--h-ink);overflow-x:hidden;-webkit-text-size-adjust:100%}
+.hub-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{max-width:100%}
+
+.hub{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(3.2rem,calc(2.5rem + env(safe-area-inset-top))) 1.25rem max(3rem,calc(2rem + env(safe-area-inset-bottom)));
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh}
+.hub-head{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.hub-head > *{animation:hubUp .7s ease both}
+.hub-head > :nth-child(3){animation-delay:.08s}.hub-head > :nth-child(4){animation-delay:.16s}
+
+.hub-avatar{width:150px;height:150px;border-radius:50%;overflow:hidden;background:#ffc658;border:3px solid var(--h-ink);box-shadow:var(--h-shadow),0 0 0 4px #fff;margin-bottom:1.2rem}
+.hub-avatar img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top}
+
+.hub-role{display:inline-flex;align-items:center;gap:8px;margin:0;font-family:var(--hf-mono);font-size:1rem;font-weight:700;color:#fff}
+.hub-role img{width:26px;height:26px;object-fit:contain}
+
+.hub-social{display:flex;gap:12px;margin-top:1.1rem}
+.soc{width:48px;height:48px;display:grid;place-items:center;background:#fff;color:#111;border:2.5px solid var(--h-ink);border-radius:14px;
+  box-shadow:3px 3px 0 var(--h-ink);text-decoration:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;touch-action:manipulation}
+.soc:hover{transform:translate(-2px,-3px);box-shadow:5px 5px 0 var(--h-ink)}
+.soc img{width:30px;height:30px;object-fit:contain}
+.soc img.mono{width:26px;height:26px}
+.soc-in{background:#0A66C2;color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:1.35rem;line-height:1;letter-spacing:-.04em}
+
+.hub-list{width:100%;display:flex;flex-direction:column;gap:16px;margin-top:2rem}
+.hub-item{position:relative;display:flex;align-items:center;background:var(--h-card);border:2.5px solid var(--h-ink);border-radius:22px;
+  box-shadow:var(--h-shadow);animation:hubUp .7s ease both;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
+.hub-item:nth-child(1){animation-delay:.24s}.hub-item:nth-child(2){animation-delay:.32s}.hub-item:nth-child(3){animation-delay:.4s}.hub-item:nth-child(4){animation-delay:.48s}
+.hub-item:hover{transform:translate(-3px,-4px);box-shadow:8px 8px 0 var(--h-ink)}
+.hub-item:active{transform:scale(.98)}
+.hub-item.primary{background:var(--h-green)}
+.hub-link{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:78px;padding:10px 14px 10px 10px;color:var(--h-ink);text-decoration:none;border-radius:20px;touch-action:manipulation}
+.hub-item:has(.hub-gh) .hub-link{padding-right:6px}
+.hub-thumb{width:58px;height:58px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;background:#fff;border:2px solid var(--h-ink);border-radius:14px}
+.hub-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;max-width:none}
+.hub-thumb img.fallback,.hub-thumb img.mono{width:60%;height:60%;object-fit:contain}
+.hub-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.hub-text b{font-size:1.05rem;font-weight:700;line-height:1.2}
+.hub-text small{font-family:var(--hf-mono);font-size:.68rem;font-weight:500;line-height:1.4;opacity:.72;overflow-wrap:anywhere}
+.hub-gh{flex-shrink:0;width:44px;height:44px;margin-right:12px;display:grid;place-items:center;background:#fff;border:2px solid var(--h-ink);border-radius:50%;
+  box-shadow:2px 2px 0 var(--h-ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1);touch-action:manipulation}
+.hub-gh:hover{transform:translate(-1px,-2px) rotate(-6deg)}
+.hub-gh img{width:28px;height:28px;object-fit:contain}
+
+@keyframes hubUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+a:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media (max-width:420px){.hub{padding-left:1rem;padding-right:1rem}.hub-avatar{width:130px;height:130px}.hub-thumb{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.hub-head > *,.hub-item{animation:none}}

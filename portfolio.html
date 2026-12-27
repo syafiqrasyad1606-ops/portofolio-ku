@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portfolio Syafiq Rasyad — Web Developer">
+  <meta name="theme-color" content="#ffffff">
+  <title>My Portofolio</title>
+
+  <link rel="icon" type="image/png" href="image/cat.png">
+  <link rel="apple-touch-icon" href="image/cat.png">
+
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <div id="scroll-progress"></div>
+  <button id="backToTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+    <!-- tombol Menu: cuma tampil di HP / tablet kecil (dropdown) -->
+    <button class="nav-menu-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navMenu">
+      <span>Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <div class="site-nav-inner" id="navMenu">
+      <a href="index.html" class="nav-back">← Back</a>
+      <a href="#section-hero" class="nav-link active" data-target="section-hero">Home</a>
+      <a href="#section-about" class="nav-link" data-target="section-about">About</a>
+      <a href="#section-skills" class="nav-link" data-target="section-skills">Skills</a>
+      <a href="#section-workflow" class="nav-link" data-target="section-workflow">Workflow</a>
+      <a href="#section-projects" class="nav-link" data-target="section-projects">Projects</a>
+      <a href="#section-links" class="nav-link" data-target="section-links">Links</a>
+      <a href="#section-contact" class="nav-link" data-target="section-contact">Contact</a>
+      <button class="nav-theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="welcome-toast" role="status">
+    <div class="toast-dot" aria-hidden="true"></div>
+    <span>👋 Heyy! Thanks for visiting my website~</span>
+    <button class="toast-close" id="toastClose" type="button" aria-label="Tutup notifikasi">✕</button>
+  </div>
+
+  <button id="now-playing" type="button" aria-label="Ganti lagu" title="Klik untuk ganti lagu">
+    <span class="np-cover" id="npCover" aria-hidden="true">🎵</span>
+    <span class="np-info">
+      <span class="np-track" id="npTrack">Laut yang Tenang</span>
+      <span class="np-artist" id="npArtist">• Bernadya</span>
+    </span>
+    <span class="np-bars" aria-hidden="true">
+      <span class="np-bar"></span>
+      <span class="np-bar"></span>
+      <span class="np-bar"></span>
+      <span class="np-bar"></span>
+    </span>
+  </button>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail project">✕</button>
+      <div class="modal-screenshot-wrap">
+        <img class="modal-screenshot" id="modalScreenshot" alt="">
+        <div class="modal-screenshot-fallback" id="modalScreenshotFallback">Preview belum bisa dimuat</div>
+      </div>
+      <span class="modal-emoji" id="modalEmoji" aria-hidden="true"></span>
+      <div class="modal-subtitle" id="modalSubtitle"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-section-title">Tech Stack</div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-section-title">Highlights</div>
+      <div class="modal-highlights" id="modalHighlights"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <main class="container" id="main-content" tabindex="-1">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="section-hero">
+      <span class="deco deco-1" data-parallax="0.20" aria-hidden="true"><span></span></span>
+      <span class="deco deco-2" data-parallax="-0.12" aria-hidden="true"><span></span></span>
+      <span class="deco deco-3" data-parallax="0.28" aria-hidden="true"><span></span></span>
+      <span class="deco deco-4" data-parallax="-0.18" aria-hidden="true"><span></span></span>
+
+      <div class="hero-photo" data-parallax="0.07">
+        <div class="photo-card">
+          <img src="SYAD.jpeg" alt="Foto Syafiq Rasyad" width="320" height="400" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <span class="avail-pill"><span class="avail-dot" aria-hidden="true"></span>Ready for projects, work, and collaboration</span>
+
+        <h1 class="hero-name">Hi! I am <span class="highlight">Syafiq Rasyad Dhiyaulrahman</span></h1>
+
+        <!-- teks yang diketik diatur di extras.js (bagian "Typing text") -->
+        <div class="typing-wrap">
+  <span class="typing-text" id="typingText">Web Developer</span>
+</div>
+
+        <!-- paragraf ini otomatis dipindah ke bagian About Me oleh extras.js -->
+        <p class="hero-bio">
+          I am a third semester Informatics student at Universitas Bina Sarana Informatika with a 
+          strong interest in designing and building digital products from creating initial wireframe 
+          sketches to the final deployment stage. I believe that a clean user interface and robust
+           system logic must go hand in hand to ensure an application is both truly user friendly
+            and reliable.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#section-contact" class="btn btn-dark">Contact Me <span aria-hidden="true">→</span></a>
+          <a href="#section-projects" class="btn btn-ghost">View my work</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="narrow">
+
+      <!-- ===== STATS ===== -->
+      <div class="stats-row" data-stagger>
+        <div class="stat-card reveal" data-icon="🚀">
+          <div class="stat-num" data-count="3">3</div>
+          <div class="stat-label">project completed</div>
+        </div>
+        <div class="stat-card reveal" data-icon="📅">
+          <div class="stat-num" data-count="3">3</div>
+          <div class="stat-label">Semester</div>
+        </div>
+        <div class="stat-card reveal" data-icon="🏸">
+          <div class="stat-num stat-num-sm">hobby</div>
+          <div class="stat-label">Badminton</div>
+        </div>
+      </div>
+
+      <!-- ===== EXPERIENCE ===== -->
+      <section class="journey-section" id="section-journey">
+        <h2 class="section-label reveal">✦ Experience</h2>
+        <div class="timeline" data-stagger>
+
+          <div class="tl-item reveal">
+            <span class="tl-when">SMA</span>
+            <h3>Campus Day event organizers</h3>
+            <p>Served as an organizer for the "Campus Day" event, which aimed to provide
+              students with information about higher education. Responsibilities included assisting
+              with event preparation, from coordination and logistics to execution, and collaborating
+              with other committee members to ensure the event proceeded in an orderly manner and according to plan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section class="skills-section reveal" id="section-skills">
+        <h2 class="section-label">✦ Skills &amp; Tools</h2>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Frontend</div>
+          <div class="skill-icon-grid">
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>HTML</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>CSS</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>JavaScript</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>React</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Design</div>
+          <div class="skill-icon-grid">
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="36" height="36" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/figma.svg'">
+              <span>Figma</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="image/icons/canva.png" alt="" width="36" height="36" loading="lazy">
+              <span>Canva</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Backend</div>
+          <div class="skill-icon-grid">
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>Python</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>PHP</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="36" height="36" loading="lazy">
+              <span>MySQL</span>
+            </div>
+            <div class="skill-icon-item">
+              <img src="image/icons/firebase.png" alt="" width="36" height="36" loading="lazy">
+              <span>Firebase</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WORKFLOW (pengganti GitHub Activity) ===== -->
+      <section class="workflow-section" id="section-workflow">
+        <h2 class="section-label reveal">✦ How I Work</h2>
+        <div class="wf-grid" data-stagger>
+          <article class="wf-card reveal">
+            <span class="wf-num">01</span>
+            <span class="wf-icon"><img src="image/icons/pencil.png" alt="" width="30" height="30" loading="lazy"></span>
+            <h3>Wireframe</h3>
+            <p>Start with sketches and wireframes in Figma to ensure the page flow is clear before moving on to the design phase.</p>
+            <div class="project-tags wf-tags"><span class="project-tag">Figma</span></div>
+          </article>
+          <article class="wf-card reveal">
+            <span class="wf-num">02</span>
+            <span class="wf-icon"><img src="image/icons/palette.png" alt="" width="30" height="30" loading="lazy"></span>
+            <h3>UI Design</h3>
+            <p>Refining the visual presentation: consistent and aesthetically pleasing colors, typography, and layout.</p>
+            <div class="project-tags wf-tags"><span class="project-tag">Figma</span><span class="project-tag">Canva</span></div>
+          </article>
+          <article class="wf-card reveal">
+            <span class="wf-num">03</span>
+            <span class="wf-icon"><img src="image/icons/hacker.png" alt="" width="30" height="30" loading="lazy"></span>
+            <h3>Code</h3>
+            <p>Designs are transformed into clean, interactive code that provides a great experience on any device.</p>
+            <div class="project-tags wf-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span><span class="project-tag">React</span></div>
+          </article>
+          <article class="wf-card reveal">
+            <span class="wf-num">04</span>
+            <span class="wf-icon"><img src="image/icons/journey.png" alt="" width="30" height="30" loading="lazy"></span>
+            <h3>Deploy</h3>
+            <p>Released to a server so that it can be directly accessed and used by people via a link.</p>
+            <div class="project-tags wf-tags"><span class="project-tag">Vercel</span><span class="project-tag">GitHub Pages</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section class="projects-section" id="section-projects">
+        <h2 class="section-label reveal">✦ Featured Projects</h2>
+
+        <div class="filter-row reveal" id="filterRow" role="group" aria-label="Filter project berdasarkan teknologi">
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="filter-chip" type="button" data-filter="html" aria-pressed="false">HTML</button>
+          <button class="filter-chip" type="button" data-filter="css" aria-pressed="false">CSS</button>
+          <button class="filter-chip" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+          <button class="filter-chip" type="button" data-filter="react" aria-pressed="false">React</button>
+        </div>
+
+        <article class="project-card reveal" data-icon="🚀" data-project="p1" data-tags="css,html,javascript">
+          <div class="project-top">
+            <span class="project-name">Financial Recording Program</span>
+            <button class="project-arrow" type="button" data-open="p1" aria-label="view details Financial Recording Program">↗</button>
+          </div>
+          <p class="project-desc">Creating an interactive financial recording program.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <div class="reaction-row">
+            <button class="rxn-btn" type="button" id="rxn-p1-like" data-project="p1" data-type="like" aria-label="Suka project ini" aria-pressed="false">❤️ <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p1-fire" data-project="p1" data-type="fire" aria-label="Keren" aria-pressed="false">🔥 <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p1-star" data-project="p1" data-type="star" aria-label="Favorit" aria-pressed="false">⭐ <span class="rxn-count">0</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-icon="🌈" data-project="p2" data-tags="javascript,react,html,css">
+          <div class="project-top">
+            <span class="project-name">Bimba Rainbow Kids Website</span>
+            <button class="project-arrow" type="button" data-open="p2" aria-label="view details Bimba Rainbow Kids Website">↗</button>
+          </div>
+          <p class="project-desc">A website for a children’s tutoring center (Bimba), designed with a cheerful and child friendly look.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+          </div>
+          <div class="reaction-row">
+            <button class="rxn-btn" type="button" id="rxn-p2-like" data-project="p2" data-type="like" aria-label="Suka project ini" aria-pressed="false">❤️ <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p2-fire" data-project="p2" data-type="fire" aria-label="Keren" aria-pressed="false">🔥 <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p2-star" data-project="p2" data-type="star" aria-label="Favorit" aria-pressed="false">⭐ <span class="rxn-count">0</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-icon="😸" data-project="p3" data-tags="javascript,html,css">
+          <div class="project-top">
+            <span class="project-name">Flappy Cat</span>
+            <button class="project-arrow" type="button" data-open="p3" aria-label="view details Flappy Cat">↗</button>
+          </div>
+          <p class="project-desc">A cute and unique Flappy Cat game.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+          </div>
+          <div class="reaction-row">
+            <button class="rxn-btn" type="button" id="rxn-p3-like" data-project="p3" data-type="like" aria-label="Suka project ini" aria-pressed="false">❤️ <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p3-fire" data-project="p3" data-type="fire" aria-label="Keren" aria-pressed="false">🔥 <span class="rxn-count">0</span></button>
+            <button class="rxn-btn" type="button" id="rxn-p3-star" data-project="p3" data-type="star" aria-label="Favorit" aria-pressed="false">⭐ <span class="rxn-count">0</span></button>
+          </div>
+        </article>
+
+        <p class="projects-empty" id="projectsEmpty" hidden>There are no projects using that technology. Try a different filter.</p>
+      </section>
+
+      <!-- ===== LINKS + CONTACT (latar hijau, senada dengan Portofolio) ===== -->
+      <div class="band">
+        <div class="band-inner">
+
+          <section class="links-section reveal" id="section-links">
+            <h2 class="section-label">✦ Find Me At</h2>
+            <div class="links-grid">
+              <a href="https://linkedin.com/in/syafiqrasyad" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span class="link-icon" style="background:#0A66C2">
+                  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg" alt="" width="22" height="22" loading="lazy">
+                </span>
+                <span class="link-text">
+                  <span class="link-name">LinkedIn</span>
+                  <span class="link-sub">Syafiq Rasyad</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="https://github.com/syafiqrasyad1606-ops" target="_blank" rel="noopener noreferrer" class="link-btn">
+          
+                <span class="link-icon link-icon-gh">
+                  <img src="image/icons/github.png" alt="" width="42" height="42"
+                       onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/github.svg';this.classList.add('inv')">
+                </span>
+                <span class="link-text">
+                  <span class="link-name">GitHub</span>
+                  <span class="link-sub">@syafiqrasyad1606-ops</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="mailto:Syadodoi16@gmail.com" class="link-btn">
+                <span class="link-icon" style="background:#EA4335">
+                  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/gmail.svg" alt="" width="22" height="22" loading="lazy">
+                </span>
+                <span class="link-text">
+                  <span class="link-name">My Email</span>
+                  <span class="link-sub">Syadodoi16@gmail.com</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="contact-section reveal" id="section-contact">
+            <h2 class="section-label">✦ Send a Message</h2>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <label for="cf-name">Name</label>
+                <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+              </div>
+
+              <div class="form-row">
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" name="email" placeholder="email@your.com" autocomplete="email" required>
+              </div>
+
+              <div class="form-row">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="contact-submit" id="contactSubmit">Send Message</button>
+              <div class="contact-status" id="contactStatus" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+
+
+      <div class="meow-section reveal">
+        <button class="meow-btn" id="meowBtn" type="button">psst... Could you click this? 🐾</button>
+        <div class="meow-output" id="meow-out" aria-live="polite"></div>
+      </div>
+
+      <div class="divider reveal" aria-hidden="true">
+        <div class="divider-line"></div>
+        <div class="divider-icon">🐾</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <footer class="footer reveal">
+        <p>🐱 © <span id="year">2026</span> Syafiq Rasyad Dhiyaulrahman. All Rights Reserved.</p>
+
+      </footer>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch { /* abaikan */ } },
+      del(k) { try { localStorage.removeItem(k); } catch { /* abaikan */ } }
+    };
+
+    /* ============ THEME ============ */
+    const root = document.documentElement;
+    const themeIcon = $("themeIcon");
+    const themeLabel = $("themeLabel");
+    const themeToggle = $("themeToggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(isDark) {
+      root.classList.toggle("dark", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Light" : "Dark";
+      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+      if (themeMeta) themeMeta.setAttribute("content", isDark ? "#000000" : "#ffffff");
+    }
+
+    applyTheme(root.classList.contains("dark"));
+
+    function toggleTheme() {
+      const isDark = !root.classList.contains("dark");
+      applyTheme(isDark);
+      store.set("theme", isDark ? "dark" : "light");
+    }
+
+    themeToggle.addEventListener("click", toggleTheme);
+
+    /* ============ SCROLL: progress, back-to-top, parallax ============ */
+    const backToTop = $("backToTop");
+    const progressBar = $("scroll-progress");
+    const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
+    let scrollTicking = false;
+
+    function updateParallax() {
+      if (reducedMotion) return;
+      const vh = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const host = el.parentElement.getBoundingClientRect();
+        // jauh di luar layar = gak perlu dihitung
+        if (host.bottom < -200 || host.top > vh + 200) return;
+        const offset = host.top + host.height / 2 - vh / 2;
+        const speed = parseFloat(el.dataset.parallax) || 0;
+        el.style.setProperty("--py", `${(-offset * speed).toFixed(1)}px`);
+      });
+    }
+
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      progressBar.style.width = (scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0) + "%";
+      backToTop.classList.toggle("show", scrollTop > 400);
+      updateParallax();
+      scrollTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(onScroll);
+    }, { passive: true });
+    window.addEventListener("resize", () => requestAnimationFrame(onScroll), { passive: true });
+
+    onScroll();
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+
+    /* ============ PHOTO CARD TILT ============ */
+    const photoCard = document.querySelector(".photo-card");
+    if (photoCard && !reducedMotion && window.matchMedia("(hover: hover)").matches) {
+      photoCard.addEventListener("pointermove", (e) => {
+        const r = photoCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        photoCard.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg");
+        photoCard.style.setProperty("--ry", (x * 9).toFixed(2) + "deg");
+      });
+      photoCard.addEventListener("pointerleave", () => {
+        photoCard.style.setProperty("--rx", "0deg");
+        photoCard.style.setProperty("--ry", "0deg");
+      });
+    }
+
+    /* ============ PROJECT DATA + MODAL ============ */
+    // shot = gambar preview lokal (dipakai di popup). Kalau kosong, otomatis ambil screenshot online.
+    const projectData = {
+      p1: {
+        emoji: "🚀",
+        subtitle: "Project #1 · Financial Recording Program",
+        title: "Financial Recording Program",
+        desc: "Generate financial reports (such as profit and loss and cash flow) instantly.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        highlights: [
+          { icon: "⚙️", text: "done wholeheartedly." },
+          { icon: "🐧", text: "Presenting interactive and cool financial record keeping." }
+        ],
+        shot: "image/preview-keuangan.jpg",
+        demoUrl: "https://syafiqrasyad1606-ops.github.io/Pencatatan-Keuangan/",
+        githubUrl: "https://github.com/syafiqrasyad1606-ops/Pencatatan-Keuangan"
+      },
+      p2: {
+        emoji: "🌈",
+        subtitle: "Project #2 · Bimba Website",
+        title: "Bimba rainbow Kids Website",
+        desc: "A website for the children’s learning center (Bimba) Rainbow Kids Sidomakmur. Built using React, the site showcases the center’s profile, educational programs, and enrollment information, featuring a cheerful, child-friendly design.",
+        tags: ["JavaScript", "React", "HTML", "CSS"],
+        highlights: [
+          { icon: "🎨", text: "A colorful and playful design, suitable for an audience of children and parents." },
+          { icon: "⚛️", text: "Built with React, its UI components are reusable and easy to develop further." },
+          { icon: "📱", text: "Responsive and easily accessible from both mobile and desktop." }
+        ],
+        shot: "image/preview-bimba.jpg",
+        demoUrl: "https://web-bimba-rainbow-kids-sidomakmur.vercel.app/",
+        githubUrl: "https://github.com/syafiqrasyad1606-ops/web-bimba-rainbow-kids-sidomakmur"
+      },
+      p3: {
+        emoji: "😸",
+        subtitle: "Project #3 · Game Flappy Cat",
+        title: "Flappy Cat",
+        desc: "A unique and amusing game called Flappy Cat. The character isn't a bird, but a cat with wings on its left and right sides.",
+        tags: ["JavaScript", "HTML", "CSS"],
+        highlights: [
+          { icon: "😸", text: "Cute and colorful character designs." },
+          { icon: "😼", text: "Great to play when you're bored." },
+          { icon: "📱", text: "Fun and convenient to access from both mobile and desktop." }
+        ],
+        shot: "image/preview-flappy-cat.jpg",
+        demoUrl: "https://flappy-cat-three.vercel.app/",
+        githubUrl: "https://github.com/syafiqrasyad1606-ops/Flappy-Cat"
+      }
+    };
+
+    const PROJECTS = Object.keys(projectData);
+
+    const modalOverlay = $("modalOverlay");
+    const modalBox = $("modalBox");
+    const modalShot = $("modalScreenshot");
+    const modalShotFallback = $("modalScreenshotFallback");
+    let lastFocused = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
+    function openModal(key) {
+      const d = projectData[key];
+      if (!d) return;
+
+      lastFocused = document.activeElement;
+
+      modalShot.removeAttribute("src");    
+      modalShot.style.display = "";
+      modalShotFallback.style.display = "none";
+      modalShot.onerror = () => {
+        modalShot.style.display = "none";
+        modalShotFallback.style.display = "flex";
+      };
+
+      if (d.shot || d.demoUrl) {
+        modalShot.alt = "Tampilan " + d.title;
+        modalShot.src = d.shot || ("https://api.microlink.io/?url=" + encodeURIComponent(d.demoUrl) +
+          "&screenshot=true&meta=false&embed=screenshot.url&colorScheme=light&viewport.width=1280&viewport.height=800");
+      } else {
+        modalShot.style.display = "none";
+        modalShotFallback.style.display = "flex";
+      }
+
+      $("modalEmoji").textContent = d.emoji;
+      $("modalSubtitle").textContent = d.subtitle;
+      $("modalTitle").textContent = d.title;
+      $("modalDesc").textContent = d.desc;
+
+      $("modalTags").innerHTML = d.tags
+        .map((tag) => `<span class="modal-tag">${escapeHtml(tag)}</span>`).join("");
+
+      $("modalHighlights").innerHTML = d.highlights
+        .map((item) => `<div class="modal-highlight-item"><span class="icon">${escapeHtml(item.icon)}</span><span>${escapeHtml(item.text)}</span></div>`)
+        .join("");
+
+      const actions = [];
+      if (d.demoUrl) {
+        actions.push(`<a href="${escapeHtml(d.demoUrl)}" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-primary">🌐 view demo</a>`);
+      }
+      if (d.githubUrl) {
+        actions.push(`<a href="${escapeHtml(d.githubUrl)}" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-secondary">🐙 GitHub</a>`);
+      }
+      $("modalActions").innerHTML = actions.join("");
+
+      modalOverlay.classList.add("open");
+      modalOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalBox.scrollTop = 0;
+      $("modalClose").focus();
+    }
+
+    function closeModal() {
+      if (!modalOverlay.classList.contains("open")) return;
+      modalOverlay.classList.remove("open");
+      modalOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    $("modalClose").addEventListener("click", closeModal);
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".reaction-row")) return;
+        openModal(card.dataset.project);
+      });
+    });
+
+    document.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openModal(btn.dataset.open);
+      });
+    });
+
+    /* ============ WELCOME TOAST ============ */
+    const toast = $("welcome-toast");
+
+    function dismissToast() { toast.classList.remove("show"); }
+
+    $("toastClose").addEventListener("click", dismissToast);
+    setTimeout(() => {
+      toast.classList.add("show");
+      setTimeout(dismissToast, 5000);
+    }, 1500);
+
+    /* ============ NOW PLAYING ============ */
+    // Daftar lagu. Kalau tambah lagu, kliknya akan gantian ke lagu berikutnya.
+    // Daftar lagu. Klik widget = ganti ke lagu berikutnya. Tambah / ganti sesuka lo.
+    const tracks = [
+      { track: "Laut yang Tenang", artist: "• Bernadya", cover: "image/covers/Bernadya.png" },
+      { track: "Satu Bulan", artist: "• Bernadya", cover: "image/covers/Bernadya6.png" },
+      { track: "Untungnya, Hidup Harus Tetap Berjalan", artist: "• Bernadya", cover: "image/covers/Bernadya2.png" },
+      { track: "Cari Aku di Bandung", artist: "• Bernadya", cover: "image/covers/Bernadya3.png" }, 
+      { track: "Lebih Beruntung Sedikit", artist: "• Bernadya, Pamungkas", cover: "image/covers/Bernadya10.png" },
+      { track: "Peluk Aku Sekarang!", artist: "• Bernadya, Perunggu", cover: "image/covers/Bernadya9.png" },
+      { track: "Lama-Lama", artist: "• Bernadya", cover: "image/covers/Bernadya2.png" },
+      { track: "Masa Sepi", artist: "• Bernadya", cover: "image/covers/Bernadya11.png" },
+      { track: "Kita Buat Menyenangkan", artist: "• Bernadya", cover: "image/covers/Bernadya12.png" },
+      { track: "Kata Mereka Ini Berlebihan", artist: "• Bernadya", cover: "image/covers/Bernadya13.png" },
+      { track: "Terlintas", artist: "• Bernadya", cover: "image/covers/Bernadya6.png" },
+      { track: "Kini Mereka Tau", artist: "• Bernadya", cover: "image/covers/Bernadya14.png" },
+      { track: "Apa Mungkin", artist: "• Bernadya", cover: "image/covers/Bernadya15.png" },
+      { track: "Belum Sempat Kenal", artist: "• Bernadya", cover: "image/covers/Bernadya1.png" },
+      { track: "Wanita Tak Punya Malu", artist: "• Bernadya", cover: "image/covers/Bernadya4.png" },
+      { track: "Tolong Bilang Ini Mimpi", artist: "• Bernadya", cover: "image/covers/Bernadya3.png" },
+      { track: "Sebelum Jadi Panjang", artist: "• Bernadya", cover: "image/covers/Bernadya1.png" },
+      { track: "Nanti Juga Kita Mengerti", artist: "• Bernadya", cover: "image/covers/Bernadya4.png" },
+      { track: "Asumsi", artist: "• Bernadya, Adrian Khalif", cover: "image/covers/Bernadya8.png" },
+      { track: "Sinyal-Sinyal", artist: "• Bernadya", cover: "image/covers/Bernadya6.png" },
+      { track: "Berlari", artist: "• Bernadya", cover: "image/covers/Bernadya2.png" },
+      { track: "Menyenangkan Mengenalmu", artist: "• Bernadya", cover: "image/covers/Bernadya4.png" },
+      { track: "Percik Kecil", artist: "• Bernadya, JKT48", cover: "image/covers/Bernadya7.png" },
+      { track: "Rabun Jauh", artist: "• Bernadya", cover: "image/covers/Bernadya5.png" },
+      { track: "Sialnya, Hidup Harus Tetap Berjalan", artist: "• Bernadya", cover: "image/covers/Bernadya2.png" },
+      { track: "Ambang Pintu", artist: "• Bernadya", cover: "image/covers/Bernadya2.png" }
+    ];
+
+    let npIdx = 0;
+    const npBtn = $("now-playing");
+    const npInfo = npBtn.querySelector(".np-info");
+    const npCover = $("npCover");
+
+    // Pasang cover lagu. Kalau file gambarnya belum ada, otomatis balik ke ikon musik.
+    function setCover(t) {
+      if (!t.cover) return;
+      const img = new Image();
+      img.alt = "";
+      img.onerror = () => { npCover.textContent = "🎵"; };
+      img.src = t.cover;
+      npCover.textContent = "";          // (replaceChildren belum ada di iOS lama)
+      npCover.appendChild(img);
+    }
+    setCover(tracks[0]);
+
+    npBtn.addEventListener("click", () => {
+      npIdx = (npIdx + 1) % tracks.length;
+      npInfo.classList.add("swap");
+      setTimeout(() => {
+        $("npTrack").textContent = tracks[npIdx].track;
+        $("npArtist").textContent = tracks[npIdx].artist;
+        setCover(tracks[npIdx]);
+        npInfo.classList.remove("swap");
+      }, reducedMotion ? 0 : 160);
+    });
+
+    /* ============ REACTIONS ============ */
+    const RXN_PREFIX = "syafiqrasyad_portfolio_2025";
+    const API_BASE = "https://countapi.mileshilliard.com/api/v1";
+    const RXN_TYPES = ["like", "fire", "star"];
+    const RXN_CLASS = { like: "rxn-active-like", fire: "rxn-active-fire", star: "rxn-active-star" };
+
+    const hasReacted = (p, t) => store.get(`rxn_${p}_${t}`) === "1";
+
+    function setReacted(p, t, value) {
+      if (value) store.set(`rxn_${p}_${t}`, "1");
+      else store.del(`rxn_${p}_${t}`);
+    }
+
+    async function fetchCount(key) {
+      try {
+        const res = await fetch(`${API_BASE}/get/${RXN_PREFIX}_${key}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return parseInt(data.value, 10) || 0;
+      } catch { return null; }
+    }
+
+    async function hitCount(key) {
+      try {
+        const res = await fetch(`${API_BASE}/hit/${RXN_PREFIX}_${key}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return parseInt(data.value, 10) || 0;
+      } catch { return null; }
+    }
+
+    async function setCount(key, value) {
+      try {
+        const res = await fetch(`${API_BASE}/set/${RXN_PREFIX}_${key}?value=${Math.max(0, value)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return parseInt(data.value, 10) || 0;
+      } catch { return null; }
+    }
+
+    function updateBtn(project, type, count, active) {
+      const btn = $(`rxn-${project}-${type}`);
+      if (!btn) return;
+      btn.querySelector(".rxn-count").textContent = count;
+      RXN_TYPES.forEach((t) => btn.classList.remove(RXN_CLASS[t]));
+      if (active) btn.classList.add(RXN_CLASS[type]);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+
+    async function initReactions() {
+      await Promise.all(PROJECTS.flatMap((project) =>
+        RXN_TYPES.map(async (type) => {
+          const active = hasReacted(project, type);
+          const count = await fetchCount(`${project}_${type}`);
+          // kalau server gagal, minimal tombol yang sudah kamu klik tetap kelihatan aktif
+          updateBtn(project, type, count ?? (active ? 1 : 0), active);
+        })
+      ));
+    }
+
+    const busyReactions = new Set();
+
+    async function handleReaction(project, type, btn) {
+      const key = `${project}_${type}`;
+      if (busyReactions.has(key)) return;
+      busyReactions.add(key);
+
+      const current = parseInt(btn.querySelector(".rxn-count").textContent, 10) || 0;
+      const wasActive = hasReacted(project, type);
+
+      setReacted(project, type, !wasActive);
+      updateBtn(project, type, wasActive ? Math.max(0, current - 1) : current + 1, !wasActive);
+
+      if (!wasActive && !reducedMotion) {
+        btn.classList.add("rxn-pop");
+        btn.addEventListener("animationend", () => btn.classList.remove("rxn-pop"), { once: true });
+      }
+
+      const result = wasActive ? await setCount(key, current - 1) : await hitCount(key);
+      if (result !== null) updateBtn(project, type, result, hasReacted(project, type));
+
+      busyReactions.delete(key);
+    }
+
+    document.querySelectorAll(".rxn-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        handleReaction(btn.dataset.project, btn.dataset.type, btn);
+      });
+    });
+
+    initReactions();
+
+    /* ============ FILTER ============ */
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const projectCards = document.querySelectorAll(".project-card[data-tags]");
+    const projectsEmpty = $("projectsEmpty");
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => {
+          c.classList.remove("active");
+          c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("active");
+        chip.setAttribute("aria-pressed", "true");
+
+        const filter = chip.dataset.filter;
+        let visible = 0;
+
+        projectCards.forEach((card) => {
+          const tags = (card.dataset.tags || "").split(",");
+          const show = filter === "all" || tags.includes(filter);
+          card.classList.toggle("is-hidden", !show);
+          if (show) visible++;
+        });
+
+        projectsEmpty.hidden = visible > 0;
+      });
+    });
+
+    /* ============ NAV + SCROLLSPY ============ */
+    const navLinks = document.querySelectorAll(".nav-link");
+    const navSections = [...navLinks].map((l) => $(l.dataset.target)).filter(Boolean);
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        $(link.dataset.target)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll(".hero-cta a").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        $(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.dataset.target === entry.target.id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+
+    navSections.forEach((s) => navObserver.observe(s));
+
+    /* ============ KEYBOARD: Esc tutup popup, Tab tidak bocor keluar popup ============ */
+    function trapTab(e, container) {
+      if (e.key !== "Tab") return;
+      const focusable = [...container.querySelectorAll('a[href], button:not([disabled]), input, textarea')]
+        .filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeModal(); return; }
+      if (modalOverlay.classList.contains("open")) trapTab(e, modalBox);
+    });
+
+    /* ============ TYPING ============ */
+    // Teks yang diketik ("Web Developer") sekarang diatur di extras.js, bagian "Typing text".
+
+    /* ============ REVEAL (muncul lagi tiap di-scroll naik / turun) ============ */
+    document.querySelectorAll("[data-stagger]").forEach((group) => {
+      [...group.children].filter((c) => c.classList.contains("reveal"))
+        .forEach((el, i) => el.style.setProperty("--d", `${i * 90}ms`));
+    });
+
+    function countUp(el) {
+      const target = parseInt(el.dataset.count, 10);
+      if (Number.isNaN(target)) return;
+      cancelAnimationFrame(el._raf);
+      if (reducedMotion) { el.textContent = target; return; }
+      const start = performance.now();
+      const duration = 900;
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) el._raf = requestAnimationFrame(step);
+      };
+      el._raf = requestAnimationFrame(step);
+    }
+
+    function resetCount(el) {
+      cancelAnimationFrame(el._raf);
+      if (!reducedMotion) el.textContent = "0";
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+        const counter = el.querySelector("[data-count]");
+
+        if (entry.isIntersecting) {
+          el.classList.add("visible");
+          if (counter) countUp(counter);
+        } else {
+          // keluar lewat atas -> nanti masuk lagi dari atas, begitu juga sebaliknya
+          el.classList.toggle("from-top", entry.boundingClientRect.top < 0);
+          el.classList.remove("visible");
+          if (counter) resetCount(counter);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    /* ============ CONTACT FORM ============ */
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljrqqya";
+    const contactForm = $("contactForm");
+    const contactStatus = $("contactStatus");
+    const contactSubmit = $("contactSubmit");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactStatus.textContent = "Lengkapi nama, email, dan pesan dulu ya.";
+        contactStatus.className = "contact-status error";
+        contactForm.reportValidity();
+        return;
+      }
+
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "Mengirim...";
+      contactStatus.textContent = "";
+      contactStatus.className = "contact-status";
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(contactForm)
+        });
+
+        if (res.ok) {
+          contactStatus.textContent = "✓ Pesan terkirim! Makasih udah menghubungi.";
+          contactStatus.className = "contact-status success";
+          contactForm.reset();
+        } else {
+          contactStatus.textContent = "Pesan gagal terkirim. Coba lagi sebentar lagi.";
+          contactStatus.className = "contact-status error";
+        }
+      } catch {
+        contactStatus.textContent = "Pesan gagal terkirim. Cek koneksi internet kamu.";
+        contactStatus.className = "contact-status error";
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = "Kirim Pesan";
+      }
+    });
+
+    /* ============ MEOW + CONFETTI ============ */
+    const meows = [
+      "meow~ (it means: I'm open to receiving offers 😸)",
+      "purrr... I know HTML & CSS. Do you?",
+      "MEOW!! 🐾 hire me please hehe",
+      "nyaa~ let's build something cool together!",
+      "mrrrow... available for freelance too, you know~",
+      "*knocks your codebase off the table* 😈",
+      "I have 9 lives. 8 are for debugging. 🐛",
+      "Fun fact: cats sleep 12–16 hours. I only spend 5 hours coding, hehe."
+    ];
+
+    let lastMeow = -1;
+
+    function meow() {
+      let index;
+      do { index = Math.floor(Math.random() * meows.length); } while (index === lastMeow);
+      lastMeow = index;
+
+      const out = $("meow-out");
+      out.style.opacity = "0";
+      setTimeout(() => {
+        out.textContent = meows[index];
+        out.style.opacity = "1";
+      }, 160);
+
+      launchConfetti();
+    }
+
+    $("meowBtn").addEventListener("click", meow);
+
+    const canvas = $("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationFrame = null;
+
+    function confettiColors() {
+      const styles = getComputedStyle(document.body);
+      return ["--accent1", "--accent2", "--accent3", "--accent4", "--accent5"]
+        .map((v) => styles.getPropertyValue(v).trim())
+        .filter(Boolean);
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function launchConfetti() {
+      if (reducedMotion) return;
+      resizeCanvas();
+
+      const colors = confettiColors();
+      const ink = getComputedStyle(document.body).getPropertyValue("--ink").trim() || "#000";
+
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight * 0.75,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -(Math.random() * 10 + 4),
+          color: colors[Math.floor(Math.random() * colors.length)] || ink,
+          stroke: ink,
+          size: Math.random() * 7 + 4,
+          rot: Math.random() * 360,
+          rotV: (Math.random() - 0.5) * 8,
+          alpha: 1,
+          shape: Math.random() > 0.5 ? "rect" : "circle"
+        });
+      }
+
+      if (!animationFrame) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.vx *= 0.99;
+        p.rot += p.rotV;
+        p.alpha -= 0.014;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.stroke;
+        ctx.lineWidth = 1;
+
+        if (p.shape === "rect") {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.5);
+          ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.5);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      particles = particles.filter((p) => p.alpha > 0);
+
+      if (particles.length) {
+        animationFrame = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animationFrame = null;
+      }
+    }
+
+    $("year").textContent = new Date().getFullYear();
+  })();
+  </script>
+  <script src="extras.js"></script>
+</body>
+</html>
