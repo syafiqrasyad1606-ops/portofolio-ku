@@ -1,19 +1,6 @@
 import { useRef, useMemo } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useReducedMotion } from "motion/react";
-// (kalau pakai paket lama: import { motion, useScroll, useTransform } from "framer-motion")
 
-/* =====================================================================
-   ScatterGallery: polaroid scatter + scroll-linked parallax zoom (fly-through)
-   Pakai: <ScatterGallery photos={PHOTOS} />
-   ===================================================================== */
-
-/* ---------- KOORDINAT SCATTER (edit di sini) ----------
-   x, y   : posisi tengah kartu di layar desktop, dalam % (0,0 = kiri atas, 50,50 = tengah)
-   mx, my : posisi di HP. Kosongkan = kartu disembunyikan di HP
-   r      : kemiringan awal (derajat)
-   d      : kedalaman. Makin besar = makin dekat kamera (zoom lebih besar, terbang lebih jauh)
-   s      : ukuran relatif kartu (1 = normal)
-   ar     : lebar / tinggi foto, supaya bingkai pas untuk portrait maupun landscape */
 export const PHOTOS = [
   { src: "/image/memory/campus-squad.jpg",  cap: "15.3A.05",  ar: 2.165, x: 17, y: 20, r: -6, d: 1.0, s: 1.0, mx: 28, my: 12 },
   { src: "/image/memory/ubsi-vibes.jpg",    cap: "Library",    ar: 1.919, x: 81, y: 17, r: 5,  d: 1.3, s: 1.0, mx: 72, my: 22 },
@@ -31,25 +18,25 @@ export const PHOTOS = [
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-/* Satu kartu. Semua nilai diturunkan dari scrollYProgress (0 -> 1) lewat useTransform. */
+
 function Card({ photo, index, progress, mobile }) {
   const { x, y } = mobile ? { x: photo.mx ?? photo.x, y: photo.my ?? photo.y } : photo;
   const d = photo.d ?? 1;
 
-  // arah ke tepi layar (kartu dekat tengah tetap didorong keluar)
+
   const dx = (x - 50) / 50, dy = (y - 50) / 50;
   const len = Math.hypot(dx, dy) || 1;
   const push = Math.max(len, 0.55) / len;
 
-  const eased = useTransform(progress, (p) => Math.pow(p, 1.35));         // makin cepat di akhir = kesan mendekat
-  const tx = useTransform(eased, (e) => `${dx * push * e * d * 55}vw`);   // geser ke tepi (X)
-  const ty = useTransform(eased, (e) => `${dy * push * e * d * 55}vh`);   // geser ke tepi (Y)
-  const scale = useTransform(eased, (e) => 1 + e * d * (mobile ? 1.6 : 2.1)); // zoom
+  const eased = useTransform(progress, (p) => Math.pow(p, 1.35));        
+  const tx = useTransform(eased, (e) => `${dx * push * e * d * 55}vw`);   
+  const ty = useTransform(eased, (e) => `${dy * push * e * d * 55}vh`);   
+  const scale = useTransform(eased, (e) => 1 + e * d * (mobile ? 1.6 : 2.1)); 
   const rotate = useTransform(eased, (e) => (photo.r ?? 0) + (dx < 0 ? -1 : 1) * e * d * 9);
-  const fadeStart = 0.68 + 0.03 * (index % 4);                            // memudar di akhir progres
+  const fadeStart = 0.68 + 0.03 * (index % 4);                            
   const opacity = useTransform(progress, (p) => 1 - clamp((p - fadeStart) / 0.28));
 
-  const ratio = clamp(photo.ar ?? 0.8, 0.75, 1.9);                        // portrait / landscape tetap rapi
+  const ratio = clamp(photo.ar ?? 0.8, 0.75, 1.9);                        
   const widthMul = ratio > 1 ? Math.min(1.5, 1 + (ratio - 1) * 0.5) : 1;
 
   return (
@@ -58,7 +45,7 @@ function Card({ photo, index, progress, mobile }) {
       style={{
         left: `${x}%`, top: `${y}%`, zIndex: Math.round(d * 10),
         "--w": (photo.s ?? 1) * widthMul,
-        x: tx, y: ty, scale, rotate, opacity,   // hanya transform + opacity = GPU-friendly
+        x: tx, y: ty, scale, rotate, opacity,   
       }}
     >
       <img src={photo.src} alt={photo.cap} loading="lazy" decoding="async" draggable={false}
@@ -68,7 +55,7 @@ function Card({ photo, index, progress, mobile }) {
   );
 }
 
-/* Latar topografi: cincin kontur berombak, digambar sekali (useMemo) */
+
 function Topo() {
   const d = useMemo(() => {
     const centers = [[220, 250, 11, 0.3], [780, 720, 13, 1.7], [640, 170, 6, 2.9]]; // [cx, cy, jumlah cincin, fase]
@@ -95,9 +82,9 @@ function Topo() {
 export default function ScatterGallery({ photos = PHOTOS, title = "Memory Wall" }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
-  // progres scroll 0 -> 1 selama container melewati layar (stage-nya sticky)
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const still = useMotionValue(0);                                       // prefers-reduced-motion: tidak ada animasi
+  const still = useMotionValue(0);                                      
   const progress = reduce ? still : scrollYProgress;
   const mobile = typeof window !== "undefined" && window.matchMedia("(max-width:640px)").matches;
 
